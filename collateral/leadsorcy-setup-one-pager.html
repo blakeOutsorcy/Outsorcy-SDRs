@@ -74,6 +74,15 @@ section{padding:56px 0}
 .stop p{color:var(--muted);font-size:15px}
 .stop.launch h3{color:var(--blue)}
 
+.interview{margin-top:30px;border:1px solid var(--line);border-left:4px solid var(--blue);border-radius:12px;padding:20px 22px;background:#fff}
+.ihead{display:flex;gap:14px;align-items:flex-start}
+.ihead .ic{margin:0;flex:none}
+.ihead p{color:var(--muted);font-size:15px}
+.isecs{list-style:none;counter-reset:s;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin-top:16px}
+.isecs li{counter-increment:s;background:var(--soft);border-radius:8px;padding:10px 12px;font-size:13px;color:var(--muted)}
+.isecs li::before{content:counter(s);display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--blue);color:#fff;font-size:12px;font-weight:600;margin-bottom:6px}
+.isecs li b{display:block;color:var(--ink);font-size:14px;margin-bottom:2px}
+
 /* workflow */
 .flow{background:var(--navy);color:#fff}
 .flow .lead{color:#b9c4ea}
@@ -130,7 +139,7 @@ section{padding:56px 0}
 @media (max-width:900px){
   .htop,.two,.split{grid-template-columns:minmax(0,1fr);gap:24px}
   .split{gap:0}
-  .grid3,.outcomes{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .grid3,.outcomes,.isecs{grid-template-columns:repeat(2,minmax(0,1fr))}
   .touches{grid-template-columns:repeat(2,minmax(0,1fr))}
   .touch.reply{grid-column:1/-1}
   .pipe{grid-template-columns:minmax(0,1fr)}
@@ -150,9 +159,10 @@ section{padding:56px 0}
   .wrap{padding:0 8px}
   .hero{background:#fff;padding:8px 0 30px}
   section{padding:22px 0}
-  .flow{border-radius:14px;break-before:page}
+  .flow{border-radius:14px}
+  .interview{break-before:page;margin-top:0}
   .band{border-radius:14px}
-  .card,.lane,.two>*,.tl,.split,.outcomes,.close{break-inside:avoid}
+  .card,.lane,.two>*,.tl,.interview,.split,.outcomes,.close{break-inside:avoid}
   .close{border-radius:14px;padding:26px 0;margin-top:10px}
 }
 </style>
@@ -224,11 +234,22 @@ section{padding:56px 0}
   <div class="tl" id="tl">
     <div class="track"><i></i></div>
     <div class="stops">
-      <div class="stop"><div class="when">Weeks 1 to 2</div><h3>Onboard and train</h3><p>Your onboarding interview in week 1. Your SDRs join and ramp up on Leadsorcy and your offer. Email domains are set up and warming.</p></div>
+      <div class="stop"><div class="when">Weeks 1 to 2</div><h3>Onboard and train</h3><p>Your onboarding interview. Your SDRs join and ramp up on Leadsorcy and your offer. Email domains are set up and warming.</p></div>
       <div class="stop"><div class="when">Week 3</div><h3>Connect</h3><p>Your CRM, mailboxes, phone numbers and LinkedIn connected, and every rep has a seat.</p></div>
       <div class="stop launch"><div class="when">Week 4</div><h3>Soft launch</h3><p>A readiness check, then launch at a lower volume and ramp up while we tune what is working.</p></div>
       <div class="stop"><div class="when">Day 30 and day 45</div><h3>Review</h3><p>What works and what changes, fed back into Leadsorcy to sharpen the signals and the messaging.</p></div>
     </div>
+  </div>
+  <div class="interview">
+    <div class="ihead"><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12.5h5"/></svg></div><div><h3>Your onboarding interview, week 1</h3><p>One conversation in the AI app you already use. It asks one section at a time and reads each answer back before anything is sent.</p></div></div>
+    <ol class="isecs">
+      <li><b>Who to target</b>Industries, company sizes, where to start</li>
+      <li><b>Who to reach</b>The title that decides, and who else to include</li>
+      <li><b>What to watch for</b>The signs a company needs you now</li>
+      <li><b>Your offer</b>What you offer and your steps to a signed deal</li>
+      <li><b>Your CRM</b>Where customers and deals live, kept off the list</li>
+      <li><b>Your team</b>Who reaches out, their hours and email</li>
+    </ol>
   </div>
 </div></section>
 
