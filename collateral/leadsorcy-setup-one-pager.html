@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Leadsorcy: setup and workflow</title>
-<meta name="claude:search" content="A visual customer overview of how Leadsorcy, the software in Outsorcy Growth Studio, is set up and how SDRs work it. Animated sections show the market narrowing to the few companies worth calling, the email domain choice, the rotating pool of dialer numbers, the four weeks to launch and the daily outreach flow. White and blue with a deep navy workflow band.">
+<meta name="claude:search" content="A visual customer overview of how Leadsorcy, the software in Outsorcy Growth Studio, is set up and how SDRs work it. Shows the market narrowing to the few companies worth calling, what the platform provides, email domains, rotating dialer numbers, the four weeks to launch, the daily outreach flow and the result: focused outbound. White and blue with a deep navy workflow band.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600&family=Inter:wght@400;500;600&display=swap">
 <style>
@@ -13,13 +13,13 @@
 html{background:var(--bg)}
 body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,ui-sans-serif,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;font-weight:500;letter-spacing:-0.015em;line-height:1.08}
-h1{font-size:clamp(34px,5.4vw,54px)}
-h2{font-size:clamp(26px,3.4vw,36px);margin-bottom:10px}
+h1{font-size:clamp(34px,5vw,52px)}
+h2{font-size:clamp(26px,3.2vw,34px);margin-bottom:10px}
 h3{font-size:18px;font-weight:600;margin-bottom:4px}
-p{max-width:68ch}
+p{max-width:70ch}
 .wrap{max-width:1180px;margin:0 auto;padding:0 28px}
-section{padding:64px 0}
-.lead{font-size:clamp(17px,1.8vw,20px);color:var(--muted);margin-top:14px}
+section{padding:56px 0}
+.lead{font-size:clamp(17px,1.7vw,19px);color:var(--muted);margin-top:12px}
 .kicker{color:var(--blue);font-weight:600;font-size:15px;margin-bottom:10px}
 
 .bar{border-bottom:1px solid var(--line)}
@@ -28,75 +28,57 @@ section{padding:64px 0}
 .logo small{font-family:Inter,sans-serif;font-weight:400;font-size:13px;color:var(--muted)}
 .btn{display:inline-block;background:var(--blue);color:#fff;text-decoration:none;font-weight:600;font-size:15px;padding:11px 18px;border-radius:4px}
 
-.hero{padding:56px 0 48px;background:linear-gradient(#fff,var(--soft))}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:48px;align-items:center}
-.pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
-.pill{background:#fff;border:1px solid var(--line);border-radius:99px;padding:6px 13px;font-size:14px}
+/* hero */
+.hero{padding:48px 0 52px;background:linear-gradient(#fff,var(--soft))}
+.htop{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:48px;align-items:end}
+.pills{display:flex;flex-wrap:wrap;gap:8px}
+.pill{background:#fff;border:1px solid var(--line);border-radius:99px;padding:7px 14px;font-size:14px}
 .pill b{color:var(--blue);font-weight:600}
-.market{background:var(--navy);border-radius:14px;padding:22px;color:#fff}
-.mstage{font-family:"Inter Tight",sans-serif;font-size:21px;font-weight:500}
-.msub{font-size:14px;color:#b9c4ea;min-height:2.8em;margin:4px 0 12px}
-.dots{display:grid;grid-template-columns:repeat(16,1fr);gap:7px}
-.dot{aspect-ratio:1;border-radius:50%;background:#7f93d8;opacity:.75;transition:opacity .8s,background .8s,transform .8s,box-shadow .8s}
-.market[data-s="1"] .dot.sign{background:#fff;opacity:1}
-.market[data-s="1"] .dot:not(.sign){opacity:.4}
-.market[data-s="2"] .dot{opacity:.1}
-.market[data-s="2"] .dot.sign{opacity:.35}
-.market[data-s="2"] .dot.hot{opacity:1;background:#fff;transform:scale(1.4);box-shadow:0 0 0 4px rgba(92,124,255,.6)}
-.mfoot{display:flex;gap:6px;margin-top:18px}
-.mfoot span{flex:1;height:4px;border-radius:2px;background:rgba(255,255,255,.18);overflow:hidden;position:relative}
-.mfoot span i{position:absolute;inset:0;width:0;background:#fff}
-.mfoot span.on i{animation:fill 3.2s linear forwards}
-.mfoot span.done i{width:100%}
-@keyframes fill{to{width:100%}}
+.funnel{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin-top:36px;background:var(--navy);border-radius:14px;overflow:hidden;color:#fff}
+.panel{padding:22px 22px 24px;position:relative}
+.panel+.panel{border-left:1px solid rgba(255,255,255,.12)}
+.panel+.panel::before{content:"";position:absolute;left:-9px;top:50%;width:16px;height:16px;background:var(--navy);border-top:1px solid rgba(255,255,255,.25);border-right:1px solid rgba(255,255,255,.25);transform:translateY(-50%) rotate(45deg);z-index:1}
+.step{font-size:13px;font-weight:600;color:#8fa8ff;margin-bottom:4px}
+.panel h3{color:#fff;font-size:20px;font-weight:500;margin-bottom:6px}
+.panel p{font-size:14px;color:#b9c4ea;min-height:3em}
+.dots{display:grid;grid-template-columns:repeat(12,1fr);gap:6px;margin-top:16px}
+.dot{aspect-ratio:1;border-radius:50%;background:#7f93d8;opacity:.8}
+.p2 .dot{opacity:.22}.p2 .dot.sign{opacity:1;background:#fff}
+.p3 .dot{opacity:.08}.p3 .dot.sign{opacity:.3;background:#c9d4ff}
+.p3 .dot.hot{opacity:1;background:#fff;transform:scale(1.35);box-shadow:0 0 0 4px rgba(92,124,255,.65);animation:pulse 2.4s ease-in-out infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 7px rgba(92,124,255,.25)}}
+.signs{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.signs span{font-size:12px;background:rgba(255,255,255,.1);border-radius:4px;padding:3px 8px;color:#dfe5fb}
 
-.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:30px}
-.card{border:1px solid var(--line);border-radius:12px;padding:22px;background:#fff;transition:transform .25s,box-shadow .25s,opacity .7s}
-.card:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(13,31,92,.08)}
-.ic{width:44px;height:44px;border-radius:10px;background:var(--sky);display:grid;place-items:center;margin-bottom:14px}
-.ic svg{width:24px;height:24px;stroke:var(--blue);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+/* provide */
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:26px}
+.card{border:1px solid var(--line);border-radius:12px;padding:20px;background:#fff}
+.ic{width:42px;height:42px;border-radius:10px;background:var(--sky);display:grid;place-items:center;margin-bottom:12px}
+.ic svg{width:22px;height:22px;stroke:var(--blue);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .card p{color:var(--muted);font-size:15px}
 .tag{display:inline-block;font-family:Inter,sans-serif;font-size:12px;font-weight:600;background:var(--soft);color:var(--muted);border-radius:4px;padding:2px 7px;margin-left:6px;vertical-align:middle}
 
 .band{background:var(--soft)}
-.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:center}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:start}
 
-.fork{display:grid;gap:12px}
-.main-dom{display:flex;align-items:center;gap:12px;background:#fff;border:1px dashed #c3cad9;border-radius:10px;padding:14px 16px;color:var(--muted)}
-.main-dom b{color:var(--ink)}
-.x{width:28px;height:28px;border-radius:50%;background:#ffe6e6;color:#c42b2b;display:grid;place-items:center;font-weight:700;flex:none}
-.q{background:var(--navy);color:#fff;border-radius:10px;padding:14px 16px;font-weight:500;text-align:center}
-.paths{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+/* domains */
+.q{background:var(--navy);color:#fff;border-radius:10px;padding:14px 16px;font-weight:500;text-align:center;margin-top:18px}
+.paths{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
 .path{background:#fff;border:1px solid var(--line);border-radius:10px;padding:16px}
 .yn{font-weight:600;color:var(--blue);font-size:14px;margin-bottom:4px}
 .path p{font-size:15px;color:var(--muted)}
 .path b{color:var(--ink)}
-.deadline{display:flex;gap:10px;align-items:center;font-size:15px;background:var(--sky);border-radius:10px;padding:12px 16px}
-.deadline svg{width:22px;height:22px;flex:none;stroke:var(--blue);fill:none;stroke-width:1.8}
 
-.pool{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px}
-.chips{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.chip{border:1px solid var(--line);border-radius:8px;padding:10px 12px;font-variant-numeric:tabular-nums;font-size:15px;display:flex;align-items:center;gap:8px;transition:background .4s,color .4s,border-color .4s}
-.chip i{width:8px;height:8px;border-radius:50%;background:#c3cad9;flex:none}
-.chip.live{background:var(--blue);border-color:var(--blue);color:#fff}
-.chip.live i{background:#fff;animation:ping 1s ease-out infinite}
-@keyframes ping{0%{box-shadow:0 0 0 0 rgba(255,255,255,.8)}100%{box-shadow:0 0 0 8px rgba(255,255,255,0)}}
-.poolcap{font-size:13px;color:var(--muted);margin:12px 0 18px}
-.callback{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:12px;border-top:1px solid var(--line);padding-top:18px}
-.who{background:var(--soft);border-radius:8px;padding:10px 12px;font-size:14px;text-align:center;color:var(--muted)}
-.who b{display:block;font-size:15px;color:var(--ink)}
-.who.owner{background:var(--sky)}
-.arrow{height:2px;background:repeating-linear-gradient(90deg,var(--blue) 0 8px,transparent 8px 14px);background-size:28px 2px;animation:march 1s linear infinite;position:relative}
-.arrow::after{content:"";position:absolute;right:-4px;top:-5px;border:6px solid transparent;border-left-color:var(--blue)}
-@keyframes march{to{background-position:28px 0}}
-.facts{display:grid;gap:16px;margin-top:22px}
+/* numbers */
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:18px 22px;margin-top:18px}
 .fact{display:flex;gap:12px}
 .fact .ic{margin:0;width:38px;height:38px;flex:none}
 .fact .ic svg{width:20px;height:20px}
 .fact p{color:var(--muted);font-size:15px}
 .fact b{color:var(--ink);display:block}
 
-.tl{margin-top:36px}
+/* timeline */
+.tl{margin-top:34px}
 .track{position:relative;height:6px;background:var(--line);border-radius:3px}
 .track i{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--blue);border-radius:3px;transition:width 2.4s cubic-bezier(.3,.7,.3,1)}
 .tl.in .track i{width:100%}
@@ -109,11 +91,11 @@ section{padding:64px 0}
 .when{font-size:14px;font-weight:600;color:var(--blue);margin-bottom:2px}
 .stop p{color:var(--muted);font-size:15px}
 .stop.launch h3{color:var(--blue)}
-.side{margin-top:28px;display:flex;align-items:center;gap:10px;font-size:15px;color:var(--muted);border:1px dashed #c3cad9;border-radius:10px;padding:12px 16px;width:fit-content;max-width:100%;background:#fff}
 
+/* workflow */
 .flow{background:var(--navy);color:#fff}
 .flow .lead{color:#b9c4ea}
-.lane{margin-top:36px}
+.lane{margin-top:32px}
 .lanehead{display:flex;align-items:center;gap:10px;font-weight:600;font-size:15px;color:#c9d4ff;margin-bottom:14px}
 .lanehead svg{width:20px;height:20px;stroke:#c9d4ff;fill:none;stroke-width:1.8}
 .pipe{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}
@@ -135,43 +117,57 @@ section{padding:64px 0}
 .pause{display:inline-flex;gap:3px;margin-right:7px;vertical-align:-1px}
 .pause i{width:4px;height:14px;background:#fff;border-radius:1px;animation:blink 1.4s infinite}
 @keyframes blink{50%{opacity:.35}}
-.legend{display:flex;flex-wrap:wrap;gap:18px;margin-top:18px;font-size:14px;color:#b9c4ea}
+.legend{display:flex;flex-wrap:wrap;gap:18px;margin-top:16px;font-size:14px;color:#b9c4ea}
 .legend span{display:flex;align-items:center;gap:7px}
 .legend .badge{margin:0}
 
-.guards{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px;margin-top:28px}
-.guard{border-top:3px solid var(--blue);padding-top:12px;font-size:15px}
-.guard b{display:block;margin-bottom:3px}
-.guard span{color:var(--muted)}
+/* result */
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0;margin-top:28px;border-radius:14px;overflow:hidden;border:1px solid var(--line)}
+.col{padding:24px 26px}
+.col.ai{background:var(--soft)}
+.col.rep{background:var(--blue);color:#fff}
+.colhead{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.colhead h3{font-size:20px;margin:0}
+.colhead small{display:block;font-size:14px;font-weight:400;color:var(--muted);font-family:Inter,sans-serif;letter-spacing:0}
+.col.rep .colhead small{color:#d3ddff}
+.col ul{list-style:none;display:grid;gap:9px}
+.col li{display:flex;gap:10px;font-size:15px;align-items:flex-start}
+.col li svg{width:18px;height:18px;flex:none;margin-top:2px;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.col.ai li svg{stroke:var(--blue)}
+.col.rep li svg{stroke:#fff}
+.col.ai li{color:var(--ink)}
+.outcomes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:22px}
+.out{border-top:3px solid var(--blue);padding-top:12px}
+.out b{display:block;font-family:"Inter Tight",sans-serif;font-size:19px;font-weight:600;margin-bottom:4px}
+.out span{color:var(--muted);font-size:15px}
 
-.close{background:var(--blue);color:#fff;padding:52px 0}
+.close{background:var(--navy);color:#fff;padding:48px 0}
 .close .wrap{display:flex;justify-content:space-between;align-items:center;gap:28px;flex-wrap:wrap}
 .close h2{margin:0}
-.close p{color:#dbe3ff;margin-top:8px}
+.close p{color:#c9d2ee;margin-top:8px}
 .close .btn{background:#fff;color:var(--blue)}
 
 .rv{opacity:0;transform:translateY(18px);transition:opacity .7s,transform .7s}
 .rv.in{opacity:1;transform:none}
 
 @media (max-width:900px){
-  .hero .wrap,.two{grid-template-columns:minmax(0,1fr);gap:32px}
-  .grid3,.guards{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .htop,.two,.split{grid-template-columns:minmax(0,1fr);gap:24px}
+  .split{gap:0}
+  .grid3,.outcomes{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .funnel{grid-template-columns:minmax(0,1fr)}
+  .panel+.panel{border-left:0;border-top:1px solid rgba(255,255,255,.12)}
+  .panel+.panel::before{display:none}
   .touches{grid-template-columns:repeat(2,minmax(0,1fr))}
   .touch.reply{grid-column:1/-1}
   .pipe{grid-template-columns:minmax(0,1fr)}
   .pstep,.pstep:first-child{clip-path:none;border-radius:8px;padding-left:16px}
   .stops{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:28px}
   .ruler{display:none}
-  .pool{order:2}
 }
 @media (max-width:560px){
   .wrap{padding:0 18px}
-  section{padding:44px 0}
-  .grid3,.paths,.touches,.guards,.stops{grid-template-columns:minmax(0,1fr)}
-  .chips{grid-template-columns:repeat(2,1fr)}
-  .dots{grid-template-columns:repeat(12,1fr)}
-  .callback{grid-template-columns:minmax(0,1fr)}
-  .arrow{display:none}
+  section{padding:42px 0}
+  .grid3,.paths,.touches,.stops,.facts,.outcomes{grid-template-columns:minmax(0,1fr)}
   .bar .btn{display:none}
 }
 @media (prefers-reduced-motion:reduce){
@@ -180,17 +176,18 @@ section{padding:64px 0}
   .track i{width:100%}
 }
 @media print{
-  @page{size:Letter;margin:.3in}
   *,*::before,*::after{animation:none!important;transition:none!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
   .rv,.stop{opacity:1!important;transform:none!important}
   .track i{width:100%!important}
-  .wrap{padding:0}
-  section,.hero{padding:22px 0}
-  .hero{background:#fff}
   .bar{display:none}
-  .two{gap:28px}
-  .lane,.card,.two>*,.tl,.guards,.close,.hero .wrap>*{break-inside:avoid}
-  .flow{break-before:page}
+  .wrap{padding:0 8px}
+  .hero{background:#fff;padding:8px 0 30px}
+  section{padding:22px 0}
+  .flow{border-radius:14px}
+  .tlsec{break-before:page}
+  .band{border-radius:14px}
+  .card,.lane,.two>*,.tl,.split,.outcomes,.funnel,.close{break-inside:avoid}
+  .close{border-radius:14px;padding:26px 0;margin-top:10px}
 }
 </style>
 </head>
@@ -202,21 +199,38 @@ section{padding:64px 0}
 </div></div>
 
 <header class="hero"><div class="wrap">
-  <div class="rv">
-    <div class="kicker">Growth Studio setup and workflow</div>
-    <h1>How Leadsorcy is set up, and how your SDRs work it.</h1>
-    <p class="lead">We provide the platform, the dialer and the setup. Your SDRs work a short list of companies that need you now.</p>
+  <div class="htop rv">
+    <div>
+      <div class="kicker">Growth Studio setup and workflow</div>
+      <h1>How Leadsorcy is set up, and how your SDRs work it.</h1>
+      <p class="lead">We provide the platform, the dialer and the setup. Your SDRs work a short list of companies that need you now.</p>
+    </div>
     <div class="pills">
       <span class="pill"><b>About 4 weeks</b> to launch</span>
       <span class="pill"><b>14 working days</b> per company</span>
       <span class="pill"><b>3 channels:</b> calls, email, LinkedIn</span>
     </div>
   </div>
-  <div class="market rv" id="market" data-s="0" role="img" aria-label="Your market narrows to the few companies worth calling">
-    <div class="mstage" id="mstage">Your market</div>
-    <div class="msub" id="msub">Every business that fits your ideal customer.</div>
-    <div class="dots" id="dots"></div>
-    <div class="mfoot" id="mfoot"><span><i></i></span><span><i></i></span><span><i></i></span></div>
+  <div class="funnel rv">
+    <div class="panel p1">
+      <div class="step">Start</div>
+      <h3>Your market</h3>
+      <p>Every business that fits your ideal customer. Most are not ready to buy today.</p>
+      <div class="dots" data-n="72"></div>
+    </div>
+    <div class="panel p2">
+      <div class="step">Every day</div>
+      <h3>The signs</h3>
+      <p>Leadsorcy watches for public signs that a business needs what you sell, now.</p>
+      <div class="dots" data-n="72"></div>
+      <div class="signs"><span>Hiring for the role</span><span>Review complaints</span><span>Ad spend</span><span>Business listings</span></div>
+    </div>
+    <div class="panel p3">
+      <div class="step">By morning</div>
+      <h3>The few worth calling</h3>
+      <p>Several signs together point to a business that needs you now. Those are the ones your SDRs get.</p>
+      <div class="dots" data-n="72"></div>
+    </div>
   </div>
 </div></header>
 
@@ -227,9 +241,9 @@ section{padding:64px 0}
   </div>
   <div class="grid3">
     <div class="card rv"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></div><h3>Finding and ranking</h3><p>A daily search for signs a company needs you now, filtered to your fit and ranked by how many signs it shows.</p></div>
-    <div class="card rv"><div class="ic"><svg viewBox="0 0 24 24"><path d="M7 3.5h7l4 4v13H7z"/><path d="M14 3.5v4h4M10 12h5M10 15.5h5"/></svg></div><h3>People and briefs</h3><p>Verified contacts, never guessed, and a one-page brief on each company built only from dated, sourced facts.</p></div>
-    <div class="card rv"><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 6h10M4 12h16M4 18h7"/><circle cx="17" cy="6" r="2"/><circle cx="14" cy="18" r="2"/></svg></div><h3>Sequences</h3><p>Calls, sales emails and LinkedIn in one 14-day cadence, plus an automatic marketing track.</p></div>
-    <div class="card rv"><div class="ic"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a1 1 0 01-1 1A16 16 0 014 5a1 1 0 011-1z"/></svg></div><h3>Dialer and LinkedIn</h3><p>A built-in dialer with numbers we provide, and LinkedIn connected for every rep.</p></div>
+    <div class="card rv"><div class="ic"><svg viewBox="0 0 24 24"><path d="M7 3.5h7l4 4v13H7z"/><path d="M14 3.5v4h4M10 12h5M10 15.5h5"/></svg></div><h3>People and briefs</h3><p>Verified contacts and a one-page brief on each company, built only from relevant, recent, sourced facts.</p></div>
+    <div class="card rv"><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 6h10M4 12h16M4 18h7"/><circle cx="17" cy="6" r="2"/><circle cx="14" cy="18" r="2"/></svg></div><h3>Sequences</h3><p>Calls, emails and LinkedIn in a 14-day cadence, plus an automatic marketing track.</p></div>
+    <div class="card rv"><div class="ic"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a1 1 0 01-1 1A16 16 0 014 5a1 1 0 011-1z"/></svg></div><h3>Dialer and LinkedIn</h3><p>A built-in dialer with numbers we provide, and LinkedIn connection requests and messaging for every rep.</p></div>
     <div class="card rv"><div class="ic"><svg viewBox="0 0 24 24"><rect x="3.5" y="5.5" width="17" height="13" rx="2"/><path d="M4 7l8 6 8-6"/></svg></div><h3>Email domains <span class="tag">Optional</span></h3><p>We supply and warm up sending domains, or use the ones you already have.</p></div>
     <div class="card rv"><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 12h13M13 7l5 5-5 5"/><path d="M20.5 5v14"/></svg></div><h3>CRM sync</h3><p>Outreach activity flows one way into your CRM, so your team sees it where they already work.</p></div>
   </div>
@@ -238,28 +252,12 @@ section{padding:64px 0}
 <section class="band"><div class="wrap two">
   <div class="rv">
     <div class="kicker">Email domains</div>
-    <h2>Outreach never goes out from your main domain.</h2>
-    <p class="lead">The address your customers already trust stays protected. You choose where the sending domains come from.</p>
-  </div>
-  <div class="fork rv">
-    <div class="main-dom"><span class="x">✕</span><span><b>yourcompany.com</b> is never used for outreach</span></div>
-    <div class="q">Do you already have warmed-up sales or marketing domains?</div>
+    <h2>Outreach goes out from domains built for it.</h2>
+    <p class="lead">We send from separate sending domains, never your main one, so the address your customers already trust stays protected.</p>
+    <div class="q">Already have warmed-up sales or marketing domains?</div>
     <div class="paths">
       <div class="path"><div class="yn">Yes</div><p><b>We send from yours.</b> If they are warmed up and ready, we use them.</p></div>
       <div class="path"><div class="yn">No</div><p><b>We get them for you.</b> We buy, set up and warm new domains. Nothing for your IT team to do.</p></div>
-    </div>
-    <div class="deadline"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><span>Tell us which by the time the SOW is signed, so warm-up starts right away.</span></div>
-  </div>
-</div></section>
-
-<section><div class="wrap two">
-  <div class="pool rv" role="img" aria-label="Calls rotate across a pool of numbers, and callbacks go to the account owner">
-    <div class="chips" id="chips"></div>
-    <div class="poolcap">Outbound calls rotate across the pool.</div>
-    <div class="callback">
-      <div class="who"><b>Prospect</b>calls back any number</div>
-      <div class="arrow"></div>
-      <div class="who owner"><b>Account owner</b>their SDR picks up</div>
     </div>
   </div>
   <div class="rv">
@@ -274,7 +272,7 @@ section{padding:64px 0}
   </div>
 </div></section>
 
-<section class="band"><div class="wrap">
+<section class="tlsec"><div class="wrap">
   <div class="rv">
     <div class="kicker">Your first weeks</div>
     <h2>Live in about four weeks, then reviewed with you.</h2>
@@ -282,13 +280,12 @@ section{padding:64px 0}
   <div class="tl" id="tl">
     <div class="track"><i></i></div>
     <div class="stops">
-      <div class="stop"><div class="when">Weeks 1 to 2</div><h3>Onboard</h3><p>Your onboarding interview in week 1, answered in the AI app you already use. Email domains are set up and warming.</p></div>
+      <div class="stop"><div class="when">Weeks 1 to 2</div><h3>Onboard and train</h3><p>Your onboarding interview in week 1. Your SDRs join and ramp up on Leadsorcy and your offer. Email domains are set up and warming.</p></div>
       <div class="stop"><div class="when">Week 3</div><h3>Connect</h3><p>Your CRM, mailboxes, phone numbers and LinkedIn connected, and every rep has a seat.</p></div>
-      <div class="stop launch"><div class="when">Weeks 3 to 4</div><h3>Soft launch</h3><p>A readiness check, then launch at a lower volume and ramp up while we tune what is working.</p></div>
+      <div class="stop launch"><div class="when">Week 4</div><h3>Soft launch</h3><p>A readiness check, then launch at a lower volume and ramp up while we tune what is working.</p></div>
       <div class="stop"><div class="when">Day 30 and day 45</div><h3>Review</h3><p>What works and what changes, fed back into Leadsorcy to sharpen the signals and the messaging.</p></div>
     </div>
   </div>
-  <div class="side rv"><svg viewBox="0 0 24 24" width="20" height="20" style="stroke:var(--blue);fill:none;stroke-width:1.8;flex:none"><circle cx="9" cy="8" r="3"/><path d="M3.5 19a5.5 5.5 0 0111 0M17 6v6M14 9h6"/></svg>Hiring your SDRs runs as its own track, alongside this setup.</div>
 </div></section>
 
 <section class="flow"><div class="wrap">
@@ -296,7 +293,6 @@ section{padding:64px 0}
     <h2>Every day, the platform prepares and your SDR reaches out.</h2>
     <p class="lead">By the time your SDR logs in, the research is done. Their time goes to conversations.</p>
   </div>
-
   <div class="lane rv">
     <div class="lanehead"><svg viewBox="0 0 24 24"><path d="M19 14.5A7.5 7.5 0 019.5 5a7.5 7.5 0 109.5 9.5z"/></svg>Overnight: Leadsorcy and AI</div>
     <div class="pipe">
@@ -307,7 +303,6 @@ section{padding:64px 0}
       <div class="pstep"><b>Brief</b>Why now, who to call first, the opening line</div>
     </div>
   </div>
-
   <div class="lane rv">
     <div class="lanehead"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/></svg>The outreach: 14 working days, 3 channels</div>
     <div class="ruler"><span>Day 1</span><span>Day 14</span></div>
@@ -324,15 +319,38 @@ section{padding:64px 0}
 
 <section><div class="wrap">
   <div class="rv">
-    <h2>A person stays in charge of every conversation.</h2>
-    <p class="lead">AI prepares the work. People send, answer and book.</p>
+    <div class="kicker">The result</div>
+    <h2>Focused outbound: your reps sell the whole day.</h2>
+    <p class="lead">Most of an SDR's week goes to research, list building and admin. Leadsorcy takes that work, so every hour your reps spend is spent selling.</p>
   </div>
-  <div class="guards">
-    <div class="guard rv"><b>Verified emails</b><span>Checked, never guessed.</span></div>
-    <div class="guard rv"><b>Reviewed before sending</b><span>Your SDR reads every sales email.</span></div>
-    <div class="guard rv"><b>A reply pauses everything</b><span>Every email, call and message to that company stops.</span></div>
-    <div class="guard rv"><b>Stop means stop</b><span>A request to stop ends email and LinkedIn to that person.</span></div>
-    <div class="guard rv"><b>Customers left alone</b><span>Your customers and open deals are never contacted.</span></div>
+  <div class="split rv">
+    <div class="col ai">
+      <div class="colhead"><h3>Leadsorcy handles<small>The work that eats an SDR's day</small></h3></div>
+      <ul>
+        <li><svg viewBox="0 0 24 24"><path d="M5 12l4.5 4.5L19 7"/></svg>Finding the companies that need you now</li>
+        <li><svg viewBox="0 0 24 24"><path d="M5 12l4.5 4.5L19 7"/></svg>Researching each one and writing the brief</li>
+        <li><svg viewBox="0 0 24 24"><path d="M5 12l4.5 4.5L19 7"/></svg>Finding the right people and verifying their emails</li>
+        <li><svg viewBox="0 0 24 24"><path d="M5 12l4.5 4.5L19 7"/></svg>Lining up every touch and keeping the cadence on time</li>
+        <li><svg viewBox="0 0 24 24"><path d="M5 12l4.5 4.5L19 7"/></svg>Pausing everything when anyone at the company replies</li>
+        <li><svg viewBox="0 0 24 24"><path d="M5 12l4.5 4.5L19 7"/></svg>Honoring every request to stop</li>
+        <li><svg viewBox="0 0 24 24"><path d="M5 12l4.5 4.5L19 7"/></svg>Logging calls and syncing activity to your CRM</li>
+      </ul>
+    </div>
+    <div class="col rep">
+      <div class="colhead"><h3>Your reps spend their time on<small>The work that books meetings</small></h3></div>
+      <ul>
+        <li><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Live conversations on the phone</li>
+        <li><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Reviewing and sharpening every sales email</li>
+        <li><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Real conversations on LinkedIn</li>
+        <li><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Answering replies while they are warm</li>
+        <li><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Booking the meeting</li>
+      </ul>
+    </div>
+  </div>
+  <div class="outcomes">
+    <div class="out rv"><b>Right companies, right time</b><span>Every call goes to a business showing it needs you now, not a cold list.</span></div>
+    <div class="out rv"><b>Better first conversations</b><span>Your SDR opens with a specific, recent reason to talk, straight from the brief.</span></div>
+    <div class="out rv"><b>Full visibility</b><span>Every call, email and reply on one record, and in your CRM.</span></div>
   </div>
 </div></section>
 
@@ -347,37 +365,14 @@ section{padding:64px 0}
 <script>
 {
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches || matchMedia('print').matches || /static/.test(location.hash);
-
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .12 });
   document.querySelectorAll('.rv, #tl').forEach(el => still ? el.classList.add('in') : io.observe(el));
 
-  const market = document.getElementById('market');
-  const sign = [5, 13, 21, 30, 37, 44, 58, 66, 71, 83, 90, 99, 107, 118], hot = [21, 58, 90];
-  document.getElementById('dots').innerHTML = Array.from({ length: 128 }, (_, i) =>
-    `<span class="dot${sign.includes(i) ? ' sign' : ''}${hot.includes(i) ? ' hot' : ''}"></span>`).join('');
-  const stages = [
-    ['Your market', 'Every business that fits your ideal customer.'],
-    ['The signs', 'Hiring, reviews, ad spend and listings show who needs you now.'],
-    ['The few worth calling', 'Several signs together. Briefed and ready by morning.']
-  ];
-  const bars = [...document.querySelectorAll('#mfoot span')];
-  const show = n => {
-    market.dataset.s = n;
-    document.getElementById('mstage').textContent = stages[n][0];
-    document.getElementById('msub').textContent = stages[n][1];
-    bars.forEach((b, i) => { b.className = still || i < n ? 'done' : i === n ? 'on' : ''; });
-  };
-  let s = 0;
-  if (still) show(2);
-  else { show(0); setInterval(() => { s = (s + 1) % 3; show(s); }, 3200); }
-
-  const nums = ['+1 ••• 0142', '+1 ••• 0387', '+1 ••• 0519', '+1 ••• 0664', '+1 ••• 0721', '+1 ••• 0958'];
-  const chips = document.getElementById('chips');
-  chips.innerHTML = nums.map(n => `<div class="chip"><i></i>${n}</div>`).join('');
-  const cs = [...chips.children];
-  let c = 0;
-  cs[0].classList.add('live');
-  if (!still) setInterval(() => { cs[c].classList.remove('live'); c = (c + 1) % cs.length; cs[c].classList.add('live'); }, 1400);
+  const sign = [3, 9, 14, 22, 27, 33, 40, 46, 51, 58, 63, 69], hot = [14, 40, 58];
+  document.querySelectorAll('.dots').forEach(d => {
+    d.innerHTML = Array.from({ length: +d.dataset.n }, (_, i) =>
+      `<span class="dot${sign.includes(i) ? ' sign' : ''}${hot.includes(i) ? ' hot' : ''}"></span>`).join('');
+  });
 }
 </script>
 </body>
