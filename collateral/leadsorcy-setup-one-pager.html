@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Leadsorcy: setup and workflow</title>
-<meta name="claude:search" content="A visual customer overview of how Leadsorcy, the software in Outsorcy Growth Studio, is set up and how SDRs work it. Shows the market narrowing to the few companies worth calling, what the platform provides, email domains, rotating dialer numbers, the four weeks to launch, the daily outreach flow and the result: focused outbound. White and blue with a deep navy workflow band.">
+<meta name="claude:search" content="A visual customer overview of how Leadsorcy, the software in Outsorcy Growth Studio, is set up and how SDRs work it. Shows what the platform provides, email domains, rotating dialer numbers, the four weeks to launch, the daily outreach flow and the result: focused outbound. White and blue with a deep navy workflow band.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600&family=Inter:wght@400;500;600&display=swap">
 <style>
@@ -34,20 +34,6 @@ section{padding:56px 0}
 .pills{display:flex;flex-wrap:wrap;gap:8px}
 .pill{background:#fff;border:1px solid var(--line);border-radius:99px;padding:7px 14px;font-size:14px}
 .pill b{color:var(--blue);font-weight:600}
-.funnel{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin-top:36px;background:var(--navy);border-radius:14px;overflow:hidden;color:#fff}
-.panel{padding:22px 22px 24px;position:relative}
-.panel+.panel{border-left:1px solid rgba(255,255,255,.12)}
-.panel+.panel::before{content:"";position:absolute;left:-9px;top:50%;width:16px;height:16px;background:var(--navy);border-top:1px solid rgba(255,255,255,.25);border-right:1px solid rgba(255,255,255,.25);transform:translateY(-50%) rotate(45deg);z-index:1}
-.step{font-size:13px;font-weight:600;color:#8fa8ff;margin-bottom:4px}
-.panel h3{color:#fff;font-size:20px;font-weight:500;margin-bottom:6px}
-.panel p{font-size:14px;color:#b9c4ea;min-height:3em}
-.dots{display:grid;grid-template-columns:repeat(12,1fr);gap:6px;margin-top:16px}
-.dot{aspect-ratio:1;border-radius:50%;background:#7f93d8;opacity:.8}
-.p2 .dot{opacity:.22}.p2 .dot.sign{opacity:1;background:#fff}
-.p3 .dot{opacity:.08}.p3 .dot.sign{opacity:.3;background:#c9d4ff}
-.p3 .dot.hot{opacity:1;background:#fff;transform:scale(1.35);box-shadow:0 0 0 4px rgba(92,124,255,.65)}
-.signs{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
-.signs span{font-size:12px;background:rgba(255,255,255,.1);border-radius:4px;padding:3px 8px;color:#dfe5fb}
 
 /* provide */
 .grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:26px}
@@ -145,9 +131,6 @@ section{padding:56px 0}
   .htop,.two,.split{grid-template-columns:minmax(0,1fr);gap:24px}
   .split{gap:0}
   .grid3,.outcomes{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .funnel{grid-template-columns:minmax(0,1fr)}
-  .panel+.panel{border-left:0;border-top:1px solid rgba(255,255,255,.12)}
-  .panel+.panel::before{display:none}
   .touches{grid-template-columns:repeat(2,minmax(0,1fr))}
   .touch.reply{grid-column:1/-1}
   .pipe{grid-template-columns:minmax(0,1fr)}
@@ -169,7 +152,7 @@ section{padding:56px 0}
   section{padding:22px 0}
   .flow{border-radius:14px;break-before:page}
   .band{border-radius:14px}
-  .card,.lane,.two>*,.tl,.split,.outcomes,.funnel,.close{break-inside:avoid}
+  .card,.lane,.two>*,.tl,.split,.outcomes,.close{break-inside:avoid}
   .close{border-radius:14px;padding:26px 0;margin-top:10px}
 }
 </style>
