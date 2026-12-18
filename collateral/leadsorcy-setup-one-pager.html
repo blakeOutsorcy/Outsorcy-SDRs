@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Leadsorcy: setup and workflow</title>
+<style>
+  @page { size: Letter; margin: 0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  :root { --ink: #161b27; --muted: #5a6172; --blue: #0a3eff; --navy: #10266b; --line: #e3e6ee; --soft: #f6f7f9; }
+  body { font-family: Inter, ui-sans-serif, system-ui, sans-serif; color: var(--ink); font-size: 8.1pt; line-height: 1.32; }
+  .page { width: 8.5in; height: 11in; padding: 0.36in 0.48in 0.3in; display: flex; flex-direction: column; gap: 8px; overflow: hidden; }
+  h1, h2, .display { font-family: "Inter Display", Inter, sans-serif; font-weight: 500; letter-spacing: -0.01em; }
+  header { display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 1px solid var(--line); padding-bottom: 8px; }
+  .eyebrow { font-size: 7pt; letter-spacing: 0.12em; text-transform: uppercase; color: var(--blue); font-weight: 600; margin-bottom: 4px; }
+  h1 { font-size: 20pt; line-height: 1.05; }
+  .lede { font-size: 9.4pt; color: var(--muted); margin-top: 5px; max-width: 5.1in; }
+  .brand { text-align: right; font-size: 7.5pt; color: var(--muted); }
+  .brand b { display: block; font-size: 12pt; color: var(--blue); font-weight: 600; letter-spacing: -0.01em; }
+  h2 { font-size: 11pt; margin-bottom: 4px; }
+  h2 .n { color: var(--blue); font-weight: 600; margin-right: 6px; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  ul { list-style: none; }
+  li { padding-left: 12px; position: relative; margin-bottom: 2.5px; }
+  li::before { content: ""; position: absolute; left: 0; top: 0.55em; width: 5px; height: 5px; background: var(--blue); border-radius: 1px; }
+  .card { border: 1px solid var(--line); border-radius: 6px; padding: 7px 9px; }
+  .card h3 { font-size: 9.2pt; font-weight: 600; margin-bottom: 2px; }
+  .card .tag { font-size: 7pt; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 5px; }
+  .trade { margin-top: 5px; padding-top: 5px; border-top: 1px dashed var(--line); color: var(--muted); }
+  .both { background: var(--soft); border-radius: 6px; padding: 6px 9px; margin-top: 6px; }
+  .tools { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px 14px; }
+  .tools div b { display: block; font-weight: 600; }
+  .tools div { color: var(--muted); }
+  .tools div b { color: var(--ink); }
+  .timeline { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
+  .timeline div { padding: 6px 9px; border-right: 1px solid var(--line); }
+  .timeline div:last-child { border-right: 0; }
+  .timeline .when { font-size: 7pt; text-transform: uppercase; letter-spacing: 0.08em; color: var(--blue); font-weight: 600; }
+  .timeline .live { background: var(--blue); color: #fff; }
+  .timeline .live .when { color: #cfd9ff; }
+  .flow { background: var(--navy); color: #fff; border-radius: 6px; padding: 9px 12px; }
+  .flow h2 { color: #fff; }
+  .flow h2 .n { color: #8fa8ff; }
+  .steps { display: grid; grid-template-columns: repeat(8, 1fr); gap: 5px; margin-top: 4px; }
+  .step { background: rgba(255,255,255,0.08); border-radius: 4px; padding: 5px 6px; font-size: 7.1pt; line-height: 1.3; color: #d6dcf0; }
+  .step b { display: block; color: #fff; font-size: 8.2pt; margin-bottom: 2px; }
+  .step.ai { border-top: 2px solid #8fa8ff; }
+  .step.person { border-top: 2px solid #fff; }
+  .legend { display: flex; gap: 16px; font-size: 7.2pt; color: #b8c3e6; margin-top: 7px; }
+  .legend span::before { content: ""; display: inline-block; width: 14px; height: 2px; margin-right: 5px; vertical-align: middle; background: #8fa8ff; }
+  .legend span.p::before { background: #fff; }
+  .cadence { margin-top: 7px; font-size: 8pt; color: #d6dcf0; }
+  .cadence b { color: #fff; }
+  .need { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px 14px; }
+  .need div b { font-weight: 600; }
+  .need div { color: var(--muted); }
+  .need div b { color: var(--ink); }
+  footer { margin-top: auto; display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--line); padding-top: 8px; font-size: 7.6pt; color: var(--muted); }
+  .cta { white-space: nowrap; background: var(--blue); color: #fff; padding: 6px 12px; border-radius: 3px; font-weight: 600; font-size: 8.2pt; }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <header>
+    <div>
+      <div class="eyebrow">Growth Studio · Setup and workflow</div>
+      <h1>How Leadsorcy is set up,<br>and how your SDRs work it.</h1>
+      <p class="lede">We provide the software, the sending setup and the phone numbers. You choose your SDRs and direct the work.</p>
+    </div>
+    <div class="brand"><b>Leadsorcy</b>by Outsorcy</div>
+  </header>
+
+  <section>
+    <h2><span class="n">01</span>What we provide</h2>
+    <div class="tools">
+      <div><b>The Leadsorcy workspace</b>Companies, Board, Unibox and Dialer. You see every screen.</div>
+      <div><b>Finding and ranking</b>A daily search for signs a company needs you now, ranked by signs and fit.</div>
+      <div><b>People and briefs</b>Verified contacts and a one-page brief per company, from dated, sourced facts.</div>
+      <div><b>Sequences</b>Calls, email and LinkedIn in one 14-day sequence.</div>
+      <div><b>Sending and dialing</b>Domains, mailboxes and warm-up, and a pool of dialer numbers.</div>
+      <div><b>CRM connection</b>Customers and open deals are left alone. Interested conversations go to your CRM.</div>
+    </div>
+  </section>
+
+  <div class="grid2">
+    <section>
+      <h2><span class="n">02</span>Sending domains: your choice</h2>
+      <div class="grid2" style="gap:8px">
+        <div class="card">
+          <div class="tag">Option A</div>
+          <h3>We provide them</h3>
+          <ul>
+            <li>We buy the domains and set up DNS and mailboxes.</li>
+            <li>Nothing for your IT team to do.</li>
+          </ul>
+          <div class="trade">Fastest start. The domains are held on our side.</div>
+        </div>
+        <div class="card">
+          <div class="tag">Option B</div>
+          <h3>You provide them</h3>
+          <ul>
+            <li>You buy the domains, or name ones you have.</li>
+            <li>You add the DNS records we send, or give us access.</li>
+          </ul>
+          <div class="trade">You own them and keep them. One task for IT in week one.</div>
+        </div>
+      </div>
+      <div class="both"><b>Either way:</b> we warm the mailboxes for about four weeks so email reaches the inbox. Your main domain is never used for outreach.</div>
+    </section>
+
+    <section>
+      <h2><span class="n">03</span>Dialer numbers</h2>
+      <ul>
+        <li><b>Local presence.</b> Calls go out from numbers that match the prospect's area or region.</li>
+        <li><b>Rotation.</b> Calls rotate across a pool of Twilio numbers, so no single number is worn out or flagged as spam.</li>
+        <li><b>Callbacks reach your SDR.</b> When a prospect calls a number back, it routes to the SDR who called them.</li>
+        <li><b>Recorded and logged.</b> Calls are placed in the browser, recorded where the law allows, and saved on the company's record with the emails and replies.</li>
+        <li><b>Nothing to buy.</b> We provide and manage the numbers. Your SDRs need only a headset.</li>
+      </ul>
+    </section>
+  </div>
+
+  <section>
+    <h2><span class="n">04</span>Your first weeks</h2>
+    <div class="timeline">
+      <div><div class="when">Weeks 1 to 4 · Setup</div>Domains and mailboxes warm up. You interview and choose your SDRs. We agree your buying signs, connect your CRM and start finding companies.</div>
+      <div class="live"><div class="when">Week 5 · Launch</div>A readiness check, then launch at a lower volume. Full volume on a date agreed at the start.</div>
+      <div><div class="when">Day 30 after launch</div>Review 1. We keep the signs that lead to meetings and drop the rest.</div>
+      <div><div class="when">Day 45 after launch</div>Review 2. We compare results with your targets and agree what comes next.</div>
+    </div>
+  </section>
+
+  <section class="flow">
+    <h2><span class="n">05</span>The daily workflow</h2>
+    <div class="steps">
+      <div class="step ai"><b>Search</b>Job boards, reviews, ads and listings, read daily.</div>
+      <div class="step ai"><b>Filter</b>Your industry, size and region. Middlemen left out.</div>
+      <div class="step ai"><b>Rank</b>More signs and a closer fit rank higher.</div>
+      <div class="step ai"><b>Find people</b>The decision maker and others, emails verified.</div>
+      <div class="step ai"><b>Brief</b>Why now, who to call first, and the opening line.</div>
+      <div class="step person"><b>Check</b>Your SDR reviews each company and every sales email.</div>
+      <div class="step person"><b>Reach out</b>Calls, email and LinkedIn from one screen.</div>
+      <div class="step person"><b>Meet</b>Your SDR answers the reply and books the meeting.</div>
+    </div>
+    <div class="legend"><span>Done by Leadsorcy overnight</span><span class="p">Done by your SDR</span></div>
+    <div class="cadence"><b>14 working days, 4 channels.</b> Two call attempts a day, sales emails timed around the calls, LinkedIn sent by the SDR, and short marketing emails from separate addresses on the other days. <b>A reply from anyone at the company pauses everything.</b> A request to stop ends contact with that person, and a company marked never contact is never contacted again.</div>
+  </section>
+
+  <section>
+    <h2><span class="n">06</span>What we need from you</h2>
+    <div class="need">
+      <div><b>One onboarding conversation.</b> Six short sections, answered in the AI app you already use.</div>
+      <div><b>Your domain choice.</b> Option A or B above. If B, the domains and DNS access in week one.</div>
+      <div><b>CRM access and your SDR picks.</b> A CRM login, time to interview SDRs, and your business name and address for the email footer.</div>
+    </div>
+  </section>
+
+  <footer>
+    <span>Your SDRs are Outsorcy employees who work only for you. AI prepares the work. People send, answer and book.</span>
+    <span class="cta">Talk to Outsorcy · leadsorcy.outsorcy.com</span>
+  </footer>
+
+</div>
+</body>
+</html>
