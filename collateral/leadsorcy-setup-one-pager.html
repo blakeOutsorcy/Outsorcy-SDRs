@@ -2,7 +2,9 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Leadsorcy: setup and workflow</title>
+<meta name="claude:search" content="A one-page customer overview of how Leadsorcy, the software in Outsorcy Growth Studio, is set up and how SDRs work it. Covers what is provided, email domains, rotating dialer numbers, the first weeks to launch, and the daily outreach workflow. White page with blue accents and a navy workflow panel.">
 <style>
   @page { size: Letter; margin: 0; }
   * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -82,6 +84,34 @@
   .who.sdr { background: #fff; color: var(--navy); }
   .touch.reply { background: var(--blue); }
   .touch.reply .num { color: #cfd9ff; }
+
+  html { background: #fff; color-scheme: light; }
+  @media screen {
+    body { font-size: 15px; line-height: 1.5; background: #eef0f4; }
+    .page { width: auto; height: auto; max-width: 1080px; margin: 24px auto; padding: 44px 52px 32px; gap: 26px; background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,0.08); overflow: visible; }
+    h1 { font-size: clamp(30px, 5vw, 44px); }
+    .lede { font-size: 18px; max-width: 640px; }
+    h2 { font-size: 22px; margin-bottom: 10px; }
+    .eyebrow, .timeline4 .when, .lane-label, .touch .num { font-size: 12px; }
+    .brand { font-size: 13px; } .brand b { font-size: 22px; }
+    .intro { font-size: 16px; margin-bottom: 12px; }
+    .tools { gap: 14px 28px; } .grid2 { gap: 32px; }
+    .prose p { margin-bottom: 8px; }
+    .timeline4 > div { padding: 14px 16px; } .timeline4 h3 { font-size: 16px; }
+    .flow { padding: 20px 22px; } .prep div { padding: 10px 12px; font-size: 14px; } .prep div b { font-size: 15px; }
+    .touches { gap: 10px; } .touch { padding: 12px 14px; font-size: 14px; } .touch b { font-size: 16px; }
+    .who { font-size: 11px; padding: 2px 7px; }
+    .need { gap: 10px 28px; }
+    footer { font-size: 14px; padding-top: 16px; gap: 20px; } .cta { font-size: 14px; padding: 10px 16px; }
+  }
+  @media screen and (max-width: 760px) {
+    .page { margin: 0; padding: 28px 18px; box-shadow: none; }
+    header { flex-direction: column-reverse; align-items: flex-start; gap: 10px; } .brand { text-align: left; }
+    .tools, .grid2, .need, .timeline4, .touches { grid-template-columns: minmax(0,1fr); }
+    .timeline4 > div { border-right: 0; border-bottom: 1px solid var(--line); }
+    .prep { flex-direction: column; } .prep div + div { margin: 3px 0 0; }
+    footer { flex-direction: column; align-items: flex-start; } .cta { white-space: normal; }
+  }
 </style>
 </head>
 <body>
@@ -129,7 +159,7 @@
   <section>
     <h2><span class="n">04</span>Your first weeks</h2>
     <div class="timeline4">
-      <div><div class="when">Weeks 1 to 2</div><h3>Set up</h3>Your onboarding interview. You interview and choose your SDRs. Email domains are set up and warming.</div>
+      <div><div class="when">Weeks 1 to 2</div><h3>Set up</h3>Your onboarding interview. Your SDRs, already chosen, learn Leadsorcy and your offer. Email domains are set up and warming.</div>
       <div><div class="when">Week 3</div><h3>Connect</h3>Mailboxes connected, phone numbers live, LinkedIn connected, and every rep has a seat.</div>
       <div class="live"><div class="when">Weeks 3 to 4</div><h3>Soft launch</h3>A readiness check, then launch at a lower volume and ramp up while we tune what is working.</div>
       <div><div class="when">Day 30 and day 45</div><h3>Review</h3>What works and what changes, fed back into Leadsorcy to sharpen signals and messaging.</div>
@@ -159,9 +189,9 @@
   <section>
     <h2><span class="n">06</span>What we need from you</h2>
     <div class="need">
-      <div><b>Your domain decision</b> by the time the SOW is signed, so setup can start right away.</div>
+      <div><b>Before the SOW is signed:</b> your SDRs interviewed and chosen, and your domain decision, so setup starts on day one.</div>
       <div><b>One onboarding interview.</b> Six short sections, answered in the AI app you already use.</div>
-      <div><b>CRM access and your SDR picks.</b> A CRM login, time to interview SDRs, and your business name and address for the email footer.</div>
+      <div><b>CRM access and your email footer.</b> A CRM login, and the business name and address that goes at the foot of every email.</div>
     </div>
   </section>
 
