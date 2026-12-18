@@ -9,8 +9,8 @@
   @page { size: Letter; margin: 0; }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   :root { --ink: #161b27; --muted: #5a6172; --blue: #0a3eff; --navy: #10266b; --line: #e3e6ee; --soft: #f6f7f9; }
-  body { font-family: Inter, ui-sans-serif, system-ui, sans-serif; color: var(--ink); font-size: 8.3pt; line-height: 1.36; }
-  .page { width: 8.5in; height: 11in; padding: 0.36in 0.48in 0.3in; display: flex; flex-direction: column; gap: 7px; overflow: hidden; }
+  body { font-family: Inter, ui-sans-serif, system-ui, sans-serif; color: var(--ink); font-size: 8.6pt; line-height: 1.4; }
+  .page { width: 8.5in; height: 11in; padding: 0.36in 0.48in 0.3in; display: flex; flex-direction: column; gap: 10px; overflow: hidden; }
   h1, h2, .display { font-family: "Inter Display", Inter, sans-serif; font-weight: 500; letter-spacing: -0.01em; }
   header { display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 1px solid var(--line); padding-bottom: 8px; }
   .eyebrow { font-size: 7pt; letter-spacing: 0.12em; text-transform: uppercase; color: var(--blue); font-weight: 600; margin-bottom: 4px; }
@@ -59,6 +59,7 @@
   footer { margin-top: auto; display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--line); padding-top: 8px; font-size: 7.6pt; color: var(--muted); }
   .cta { white-space: nowrap; background: var(--blue); color: #fff; padding: 6px 12px; border-radius: 3px; font-weight: 600; font-size: 8.2pt; }
 
+  .aside { color: var(--muted); margin-top: 5px; }
   .intro { color: var(--muted); margin-bottom: 4px; font-size: 8.8pt; }
   .prose p { margin-bottom: 4px; }
   .prose p b { color: var(--ink); }
@@ -94,7 +95,8 @@
     h2 { font-size: 22px; margin-bottom: 10px; }
     .eyebrow, .timeline4 .when, .lane-label, .touch .num { font-size: 12px; }
     .brand { font-size: 13px; } .brand b { font-size: 22px; }
-    .intro { font-size: 16px; margin-bottom: 12px; }
+    .aside { color: var(--muted); margin-top: 5px; }
+  .intro { font-size: 16px; margin-bottom: 12px; }
     .tools { gap: 14px 28px; } .grid2 { gap: 32px; }
     .prose p { margin-bottom: 8px; }
     .timeline4 > div { padding: 14px 16px; } .timeline4 h3 { font-size: 16px; }
@@ -145,6 +147,7 @@
       <p>We never send outreach from your main domain, so the address your customers already trust stays protected.</p>
       <p><b>If you already have sales or marketing domains</b> that are warmed up and ready, we can send from those.</p>
       <p><b>If you do not,</b> we buy new ones, set them up and warm them up for you. Nothing for your IT team to do.</p>
+      <p class="aside">Tell us which by the time the SOW is signed, so warm-up can start right away.</p>
     </section>
 
     <section class="prose">
@@ -159,11 +162,12 @@
   <section>
     <h2><span class="n">04</span>Your first weeks</h2>
     <div class="timeline4">
-      <div><div class="when">Weeks 1 to 2</div><h3>Set up</h3>Your onboarding interview. Your SDRs, already chosen, learn Leadsorcy and your offer. Email domains are set up and warming.</div>
-      <div><div class="when">Week 3</div><h3>Connect</h3>Mailboxes connected, phone numbers live, LinkedIn connected, and every rep has a seat.</div>
+      <div><div class="when">Weeks 1 to 2</div><h3>Onboard</h3>Your onboarding interview in week 1: six short sections, answered in the AI app you already use. Email domains are set up and warming.</div>
+      <div><div class="when">Week 3</div><h3>Connect</h3>Your CRM, mailboxes, phone numbers and LinkedIn connected, and every rep has a seat.</div>
       <div class="live"><div class="when">Weeks 3 to 4</div><h3>Soft launch</h3>A readiness check, then launch at a lower volume and ramp up while we tune what is working.</div>
       <div><div class="when">Day 30 and day 45</div><h3>Review</h3>What works and what changes, fed back into Leadsorcy to sharpen signals and messaging.</div>
     </div>
+    <p class="aside">Hiring your SDRs runs as its own track, alongside this setup.</p>
   </section>
 
   <section class="flow">
@@ -183,15 +187,6 @@
       <div class="touch"><span class="num">THEN</span><b>Calls</b>Two attempts a day, following up the email.<br><span class="who sdr">SDR</span></div>
       <div class="touch"><span class="num">THROUGH DAY 14</span><b>Follow-ups</b>More sales emails and LinkedIn messages, plus short marketing emails on other days.<br><span class="who sdr">SDR</span> <span class="who plat">Platform</span></div>
       <div class="touch reply"><span class="num">ANY DAY</span><b>A reply</b>Pauses everything for that company. Your SDR answers and books the meeting.<br><span class="who sdr">SDR</span></div>
-    </div>
-  </section>
-
-  <section>
-    <h2><span class="n">06</span>What we need from you</h2>
-    <div class="need">
-      <div><b>Before the SOW is signed:</b> your SDRs interviewed and chosen, and your domain decision, so setup starts on day one.</div>
-      <div><b>One onboarding interview.</b> Six short sections, answered in the AI app you already use.</div>
-      <div><b>CRM access and your email footer.</b> A CRM login, and the business name and address that goes at the foot of every email.</div>
     </div>
   </section>
 
