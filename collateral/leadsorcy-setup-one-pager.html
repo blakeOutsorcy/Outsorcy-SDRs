@@ -4,197 +4,381 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Leadsorcy: setup and workflow</title>
-<meta name="claude:search" content="A one-page customer overview of how Leadsorcy, the software in Outsorcy Growth Studio, is set up and how SDRs work it. Covers what is provided, email domains, rotating dialer numbers, the first weeks to launch, and the daily outreach workflow. White page with blue accents and a navy workflow panel.">
+<meta name="claude:search" content="A visual customer overview of how Leadsorcy, the software in Outsorcy Growth Studio, is set up and how SDRs work it. Animated sections show the market narrowing to the few companies worth calling, the email domain choice, the rotating pool of dialer numbers, the four weeks to launch and the daily outreach flow. White and blue with a deep navy workflow band.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600&family=Inter:wght@400;500;600&display=swap">
 <style>
-  @page { size: Letter; margin: 0; }
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  :root { --ink: #161b27; --muted: #5a6172; --blue: #0a3eff; --navy: #10266b; --line: #e3e6ee; --soft: #f6f7f9; }
-  body { font-family: Inter, ui-sans-serif, system-ui, sans-serif; color: var(--ink); font-size: 8.6pt; line-height: 1.4; }
-  .page { width: 8.5in; height: 11in; padding: 0.36in 0.48in 0.3in; display: flex; flex-direction: column; gap: 10px; overflow: hidden; }
-  h1, h2, .display { font-family: "Inter Display", Inter, sans-serif; font-weight: 500; letter-spacing: -0.01em; }
-  header { display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 1px solid var(--line); padding-bottom: 8px; }
-  .eyebrow { font-size: 7pt; letter-spacing: 0.12em; text-transform: uppercase; color: var(--blue); font-weight: 600; margin-bottom: 4px; }
-  h1 { font-size: 20pt; line-height: 1.05; }
-  .lede { font-size: 9.4pt; color: var(--muted); margin-top: 5px; max-width: 5.1in; }
-  .brand { text-align: right; font-size: 7.5pt; color: var(--muted); }
-  .brand b { display: block; font-size: 12pt; color: var(--blue); font-weight: 600; letter-spacing: -0.01em; }
-  h2 { font-size: 11pt; margin-bottom: 4px; }
-  h2 .n { color: var(--blue); font-weight: 600; margin-right: 6px; }
-  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-  ul { list-style: none; }
-  li { padding-left: 12px; position: relative; margin-bottom: 2.5px; }
-  li::before { content: ""; position: absolute; left: 0; top: 0.55em; width: 5px; height: 5px; background: var(--blue); border-radius: 1px; }
-  .card { border: 1px solid var(--line); border-radius: 6px; padding: 7px 9px; }
-  .card h3 { font-size: 9.2pt; font-weight: 600; margin-bottom: 2px; }
-  .card .tag { font-size: 7pt; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 5px; }
-  .trade { margin-top: 5px; padding-top: 5px; border-top: 1px dashed var(--line); color: var(--muted); }
-  .both { background: var(--soft); border-radius: 6px; padding: 6px 9px; margin-top: 6px; }
-  .tools { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px 14px; }
-  .tools div b { display: block; font-weight: 600; }
-  .tools div { color: var(--muted); }
-  .tools div b { color: var(--ink); }
-  .timeline { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
-  .timeline div { padding: 6px 9px; border-right: 1px solid var(--line); }
-  .timeline div:last-child { border-right: 0; }
-  .timeline .when { font-size: 7pt; text-transform: uppercase; letter-spacing: 0.08em; color: var(--blue); font-weight: 600; }
-  .timeline .live { background: var(--blue); color: #fff; }
-  .timeline .live .when { color: #cfd9ff; }
-  .flow { background: var(--navy); color: #fff; border-radius: 6px; padding: 9px 12px; }
-  .flow h2 { color: #fff; }
-  .flow h2 .n { color: #8fa8ff; }
-  .steps { display: grid; grid-template-columns: repeat(8, 1fr); gap: 5px; margin-top: 4px; }
-  .step { background: rgba(255,255,255,0.08); border-radius: 4px; padding: 5px 6px; font-size: 7.1pt; line-height: 1.3; color: #d6dcf0; }
-  .step b { display: block; color: #fff; font-size: 8.2pt; margin-bottom: 2px; }
-  .step.ai { border-top: 2px solid #8fa8ff; }
-  .step.person { border-top: 2px solid #fff; }
-  .legend { display: flex; gap: 16px; font-size: 7.2pt; color: #b8c3e6; margin-top: 7px; }
-  .legend span::before { content: ""; display: inline-block; width: 14px; height: 2px; margin-right: 5px; vertical-align: middle; background: #8fa8ff; }
-  .legend span.p::before { background: #fff; }
-  .cadence { margin-top: 7px; font-size: 8pt; color: #d6dcf0; }
-  .cadence b { color: #fff; }
-  .need { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px 14px; }
-  .need div b { font-weight: 600; }
-  .need div { color: var(--muted); }
-  .need div b { color: var(--ink); }
-  footer { margin-top: auto; display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--line); padding-top: 8px; font-size: 7.6pt; color: var(--muted); }
-  .cta { white-space: nowrap; background: var(--blue); color: #fff; padding: 6px 12px; border-radius: 3px; font-weight: 600; font-size: 8.2pt; }
+:root{color-scheme:light;--ink:#121726;--muted:#5b6275;--blue:#0a3eff;--sky:#e8eeff;--navy:#0d1f5c;--line:#e2e6ef;--bg:#ffffff;--soft:#f5f7fb}
+*{box-sizing:border-box;min-width:0;margin:0;padding:0}
+html{background:var(--bg)}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,ui-sans-serif,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;font-weight:500;letter-spacing:-0.015em;line-height:1.08}
+h1{font-size:clamp(34px,5.4vw,54px)}
+h2{font-size:clamp(26px,3.4vw,36px);margin-bottom:10px}
+h3{font-size:18px;font-weight:600;margin-bottom:4px}
+p{max-width:68ch}
+.wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+section{padding:64px 0}
+.lead{font-size:clamp(17px,1.8vw,20px);color:var(--muted);margin-top:14px}
+.kicker{color:var(--blue);font-weight:600;font-size:15px;margin-bottom:10px}
 
-  .aside { color: var(--muted); margin-top: 5px; }
-  .intro { color: var(--muted); margin-bottom: 4px; font-size: 8.8pt; }
-  .prose p { margin-bottom: 4px; }
-  .prose p b { color: var(--ink); }
-  .note { background: var(--soft); border-left: 3px solid var(--blue); padding: 6px 9px; margin-top: 6px; border-radius: 0 4px 4px 0; }
-  .timeline4 { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
-  .timeline4 > div { padding: 6px 9px; border-right: 1px solid var(--line); }
-  .timeline4 > div:last-child { border-right: 0; }
-  .timeline4 .when { font-size: 7pt; text-transform: uppercase; letter-spacing: 0.08em; color: var(--blue); font-weight: 600; margin-bottom: 1px; }
-  .timeline4 h3 { font-size: 9pt; font-weight: 600; margin-bottom: 2px; }
-  .timeline4 .live { background: var(--blue); color: #fff; }
-  .timeline4 .live .when { color: #cfd9ff; }
-  .lane-label { font-size: 7pt; text-transform: uppercase; letter-spacing: 0.1em; font-weight: 600; color: #8fa8ff; margin: 5px 0 3px; }
-  .prep { display: flex; gap: 0; align-items: stretch; }
-  .prep div { flex: 1; background: rgba(143,168,255,0.16); padding: 5px 8px; font-size: 7.6pt; color: #e3e8f8; position: relative; }
-  .prep div + div { margin-left: 3px; }
-  .prep div b { display: block; color: #fff; font-size: 8.4pt; }
-  .touches { display: grid; grid-template-columns: repeat(5, 1fr); gap: 5px; }
-  .touch { background: rgba(255,255,255,0.08); border-radius: 4px; padding: 6px 8px; font-size: 7.6pt; color: #d6dcf0; }
-  .touch .num { font-size: 7pt; color: #8fa8ff; font-weight: 600; letter-spacing: 0.06em; }
-  .touch b { display: block; color: #fff; font-size: 8.6pt; margin: 1px 0 2px; }
-  .who { display: inline-block; margin-top: 4px; font-size: 6.6pt; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; padding: 1px 5px; border-radius: 2px; }
-  .who.plat { background: #8fa8ff; color: var(--navy); }
-  .who.sdr { background: #fff; color: var(--navy); }
-  .touch.reply { background: var(--blue); }
-  .touch.reply .num { color: #cfd9ff; }
+.bar{border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;justify-content:space-between;align-items:center;height:64px}
+.logo{font-family:"Inter Tight",sans-serif;font-weight:600;font-size:20px;color:var(--blue);display:flex;align-items:baseline;gap:8px}
+.logo small{font-family:Inter,sans-serif;font-weight:400;font-size:13px;color:var(--muted)}
+.btn{display:inline-block;background:var(--blue);color:#fff;text-decoration:none;font-weight:600;font-size:15px;padding:11px 18px;border-radius:4px}
 
-  html { background: #fff; color-scheme: light; }
-  @media screen {
-    body { font-size: 15px; line-height: 1.5; background: #eef0f4; }
-    .page { width: auto; height: auto; max-width: 1080px; margin: 24px auto; padding: 44px 52px 32px; gap: 26px; background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,0.08); overflow: visible; }
-    h1 { font-size: clamp(30px, 5vw, 44px); }
-    .lede { font-size: 18px; max-width: 640px; }
-    h2 { font-size: 22px; margin-bottom: 10px; }
-    .eyebrow, .timeline4 .when, .lane-label, .touch .num { font-size: 12px; }
-    .brand { font-size: 13px; } .brand b { font-size: 22px; }
-    .aside { color: var(--muted); margin-top: 5px; }
-  .intro { font-size: 16px; margin-bottom: 12px; }
-    .tools { gap: 14px 28px; } .grid2 { gap: 32px; }
-    .prose p { margin-bottom: 8px; }
-    .timeline4 > div { padding: 14px 16px; } .timeline4 h3 { font-size: 16px; }
-    .flow { padding: 20px 22px; } .prep div { padding: 10px 12px; font-size: 14px; } .prep div b { font-size: 15px; }
-    .touches { gap: 10px; } .touch { padding: 12px 14px; font-size: 14px; } .touch b { font-size: 16px; }
-    .who { font-size: 11px; padding: 2px 7px; }
-    .need { gap: 10px 28px; }
-    footer { font-size: 14px; padding-top: 16px; gap: 20px; } .cta { font-size: 14px; padding: 10px 16px; }
-  }
-  @media screen and (max-width: 760px) {
-    .page { margin: 0; padding: 28px 18px; box-shadow: none; }
-    header { flex-direction: column-reverse; align-items: flex-start; gap: 10px; } .brand { text-align: left; }
-    .tools, .grid2, .need, .timeline4, .touches { grid-template-columns: minmax(0,1fr); }
-    .timeline4 > div { border-right: 0; border-bottom: 1px solid var(--line); }
-    .prep { flex-direction: column; } .prep div + div { margin: 3px 0 0; }
-    footer { flex-direction: column; align-items: flex-start; } .cta { white-space: normal; }
-  }
+.hero{padding:56px 0 48px;background:linear-gradient(#fff,var(--soft))}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:48px;align-items:center}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+.pill{background:#fff;border:1px solid var(--line);border-radius:99px;padding:6px 13px;font-size:14px}
+.pill b{color:var(--blue);font-weight:600}
+.market{background:var(--navy);border-radius:14px;padding:22px;color:#fff}
+.mstage{font-family:"Inter Tight",sans-serif;font-size:21px;font-weight:500}
+.msub{font-size:14px;color:#b9c4ea;min-height:2.8em;margin:4px 0 12px}
+.dots{display:grid;grid-template-columns:repeat(16,1fr);gap:7px}
+.dot{aspect-ratio:1;border-radius:50%;background:#7f93d8;opacity:.75;transition:opacity .8s,background .8s,transform .8s,box-shadow .8s}
+.market[data-s="1"] .dot.sign{background:#fff;opacity:1}
+.market[data-s="1"] .dot:not(.sign){opacity:.4}
+.market[data-s="2"] .dot{opacity:.1}
+.market[data-s="2"] .dot.sign{opacity:.35}
+.market[data-s="2"] .dot.hot{opacity:1;background:#fff;transform:scale(1.4);box-shadow:0 0 0 4px rgba(92,124,255,.6)}
+.mfoot{display:flex;gap:6px;margin-top:18px}
+.mfoot span{flex:1;height:4px;border-radius:2px;background:rgba(255,255,255,.18);overflow:hidden;position:relative}
+.mfoot span i{position:absolute;inset:0;width:0;background:#fff}
+.mfoot span.on i{animation:fill 3.2s linear forwards}
+.mfoot span.done i{width:100%}
+@keyframes fill{to{width:100%}}
+
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:30px}
+.card{border:1px solid var(--line);border-radius:12px;padding:22px;background:#fff;transition:transform .25s,box-shadow .25s,opacity .7s}
+.card:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(13,31,92,.08)}
+.ic{width:44px;height:44px;border-radius:10px;background:var(--sky);display:grid;place-items:center;margin-bottom:14px}
+.ic svg{width:24px;height:24px;stroke:var(--blue);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.card p{color:var(--muted);font-size:15px}
+.tag{display:inline-block;font-family:Inter,sans-serif;font-size:12px;font-weight:600;background:var(--soft);color:var(--muted);border-radius:4px;padding:2px 7px;margin-left:6px;vertical-align:middle}
+
+.band{background:var(--soft)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:center}
+
+.fork{display:grid;gap:12px}
+.main-dom{display:flex;align-items:center;gap:12px;background:#fff;border:1px dashed #c3cad9;border-radius:10px;padding:14px 16px;color:var(--muted)}
+.main-dom b{color:var(--ink)}
+.x{width:28px;height:28px;border-radius:50%;background:#ffe6e6;color:#c42b2b;display:grid;place-items:center;font-weight:700;flex:none}
+.q{background:var(--navy);color:#fff;border-radius:10px;padding:14px 16px;font-weight:500;text-align:center}
+.paths{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.path{background:#fff;border:1px solid var(--line);border-radius:10px;padding:16px}
+.yn{font-weight:600;color:var(--blue);font-size:14px;margin-bottom:4px}
+.path p{font-size:15px;color:var(--muted)}
+.path b{color:var(--ink)}
+.deadline{display:flex;gap:10px;align-items:center;font-size:15px;background:var(--sky);border-radius:10px;padding:12px 16px}
+.deadline svg{width:22px;height:22px;flex:none;stroke:var(--blue);fill:none;stroke-width:1.8}
+
+.pool{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px}
+.chips{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.chip{border:1px solid var(--line);border-radius:8px;padding:10px 12px;font-variant-numeric:tabular-nums;font-size:15px;display:flex;align-items:center;gap:8px;transition:background .4s,color .4s,border-color .4s}
+.chip i{width:8px;height:8px;border-radius:50%;background:#c3cad9;flex:none}
+.chip.live{background:var(--blue);border-color:var(--blue);color:#fff}
+.chip.live i{background:#fff;animation:ping 1s ease-out infinite}
+@keyframes ping{0%{box-shadow:0 0 0 0 rgba(255,255,255,.8)}100%{box-shadow:0 0 0 8px rgba(255,255,255,0)}}
+.poolcap{font-size:13px;color:var(--muted);margin:12px 0 18px}
+.callback{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:12px;border-top:1px solid var(--line);padding-top:18px}
+.who{background:var(--soft);border-radius:8px;padding:10px 12px;font-size:14px;text-align:center;color:var(--muted)}
+.who b{display:block;font-size:15px;color:var(--ink)}
+.who.owner{background:var(--sky)}
+.arrow{height:2px;background:repeating-linear-gradient(90deg,var(--blue) 0 8px,transparent 8px 14px);background-size:28px 2px;animation:march 1s linear infinite;position:relative}
+.arrow::after{content:"";position:absolute;right:-4px;top:-5px;border:6px solid transparent;border-left-color:var(--blue)}
+@keyframes march{to{background-position:28px 0}}
+.facts{display:grid;gap:16px;margin-top:22px}
+.fact{display:flex;gap:12px}
+.fact .ic{margin:0;width:38px;height:38px;flex:none}
+.fact .ic svg{width:20px;height:20px}
+.fact p{color:var(--muted);font-size:15px}
+.fact b{color:var(--ink);display:block}
+
+.tl{margin-top:36px}
+.track{position:relative;height:6px;background:var(--line);border-radius:3px}
+.track i{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--blue);border-radius:3px;transition:width 2.4s cubic-bezier(.3,.7,.3,1)}
+.tl.in .track i{width:100%}
+.stops{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:-13px}
+.stop{position:relative;padding-top:32px;opacity:0;transform:translateY(10px);transition:opacity .6s,transform .6s}
+.tl.in .stop{opacity:1;transform:none}
+.tl.in .stop:nth-child(2){transition-delay:.5s}.tl.in .stop:nth-child(3){transition-delay:1s}.tl.in .stop:nth-child(4){transition-delay:1.5s}
+.stop::before{content:"";position:absolute;top:0;left:0;width:20px;height:20px;border-radius:50%;background:#fff;border:4px solid var(--blue)}
+.stop.launch::before{background:var(--blue);box-shadow:0 0 0 6px var(--sky)}
+.when{font-size:14px;font-weight:600;color:var(--blue);margin-bottom:2px}
+.stop p{color:var(--muted);font-size:15px}
+.stop.launch h3{color:var(--blue)}
+.side{margin-top:28px;display:flex;align-items:center;gap:10px;font-size:15px;color:var(--muted);border:1px dashed #c3cad9;border-radius:10px;padding:12px 16px;width:fit-content;max-width:100%;background:#fff}
+
+.flow{background:var(--navy);color:#fff}
+.flow .lead{color:#b9c4ea}
+.lane{margin-top:36px}
+.lanehead{display:flex;align-items:center;gap:10px;font-weight:600;font-size:15px;color:#c9d4ff;margin-bottom:14px}
+.lanehead svg{width:20px;height:20px;stroke:#c9d4ff;fill:none;stroke-width:1.8}
+.pipe{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}
+.pstep{background:rgba(255,255,255,.07);padding:14px 22px 14px 26px;font-size:14px;color:#c9d2ee;clip-path:polygon(0 0,calc(100% - 14px) 0,100% 50%,calc(100% - 14px) 100%,0 100%,14px 50%);animation:glow 6s infinite}
+.pstep:first-child{clip-path:polygon(0 0,calc(100% - 14px) 0,100% 50%,calc(100% - 14px) 100%,0 100%);padding-left:16px}
+.pstep b{display:block;color:#fff;font-size:16px;margin-bottom:2px}
+.pstep:nth-child(2){animation-delay:1.2s}.pstep:nth-child(3){animation-delay:2.4s}.pstep:nth-child(4){animation-delay:3.6s}.pstep:nth-child(5){animation-delay:4.8s}
+@keyframes glow{0%,14%{background:rgba(92,124,255,.55)}24%,100%{background:rgba(255,255,255,.07)}}
+.ruler{display:flex;justify-content:space-between;font-size:13px;color:#8fa0d6;margin-bottom:10px;border-bottom:1px solid rgba(255,255,255,.15);padding-bottom:6px}
+.touches{display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) minmax(0,1.1fr);gap:14px}
+.touch{background:rgba(255,255,255,.07);border-radius:10px;padding:16px;font-size:14px;color:#c9d2ee}
+.ord{font-size:13px;font-weight:600;color:#8fa8ff;margin-bottom:6px}
+.touch b{display:block;color:#fff;font-size:17px;margin-bottom:4px}
+.badge{display:inline-block;margin-top:10px;font-size:12px;font-weight:600;padding:3px 8px;border-radius:4px}
+.badge.p{background:#8fa8ff;color:var(--navy)}
+.badge.s{background:#fff;color:var(--navy)}
+.touch.reply{background:var(--blue);color:#e1e8ff}
+.touch.reply .ord{color:#cfdaff}
+.pause{display:inline-flex;gap:3px;margin-right:7px;vertical-align:-1px}
+.pause i{width:4px;height:14px;background:#fff;border-radius:1px;animation:blink 1.4s infinite}
+@keyframes blink{50%{opacity:.35}}
+.legend{display:flex;flex-wrap:wrap;gap:18px;margin-top:18px;font-size:14px;color:#b9c4ea}
+.legend span{display:flex;align-items:center;gap:7px}
+.legend .badge{margin:0}
+
+.guards{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px;margin-top:28px}
+.guard{border-top:3px solid var(--blue);padding-top:12px;font-size:15px}
+.guard b{display:block;margin-bottom:3px}
+.guard span{color:var(--muted)}
+
+.close{background:var(--blue);color:#fff;padding:52px 0}
+.close .wrap{display:flex;justify-content:space-between;align-items:center;gap:28px;flex-wrap:wrap}
+.close h2{margin:0}
+.close p{color:#dbe3ff;margin-top:8px}
+.close .btn{background:#fff;color:var(--blue)}
+
+.rv{opacity:0;transform:translateY(18px);transition:opacity .7s,transform .7s}
+.rv.in{opacity:1;transform:none}
+
+@media (max-width:900px){
+  .hero .wrap,.two{grid-template-columns:minmax(0,1fr);gap:32px}
+  .grid3,.guards{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .touches{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .touch.reply{grid-column:1/-1}
+  .pipe{grid-template-columns:minmax(0,1fr)}
+  .pstep,.pstep:first-child{clip-path:none;border-radius:8px;padding-left:16px}
+  .stops{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:28px}
+  .ruler{display:none}
+  .pool{order:2}
+}
+@media (max-width:560px){
+  .wrap{padding:0 18px}
+  section{padding:44px 0}
+  .grid3,.paths,.touches,.guards,.stops{grid-template-columns:minmax(0,1fr)}
+  .chips{grid-template-columns:repeat(2,1fr)}
+  .dots{grid-template-columns:repeat(12,1fr)}
+  .callback{grid-template-columns:minmax(0,1fr)}
+  .arrow{display:none}
+  .bar .btn{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .rv,.stop{opacity:1;transform:none}
+  .track i{width:100%}
+}
+@media print{
+  @page{size:Letter;margin:.3in}
+  *,*::before,*::after{animation:none!important;transition:none!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .rv,.stop{opacity:1!important;transform:none!important}
+  .track i{width:100%!important}
+  .wrap{padding:0}
+  section,.hero{padding:22px 0}
+  .hero{background:#fff}
+  .bar{display:none}
+  .two{gap:28px}
+  .lane,.card,.two>*,.tl,.guards,.close,.hero .wrap>*{break-inside:avoid}
+  .flow{break-before:page}
+}
 </style>
 </head>
 <body>
-<div class="page">
 
-  <header>
-    <div>
-      <div class="eyebrow">Growth Studio · Setup and workflow</div>
-      <h1>How Leadsorcy is set up,<br>and how your SDRs work it.</h1>
-      <p class="lede">We provide the platform and the setup. You choose your SDRs and direct the work.</p>
+<div class="bar"><div class="wrap">
+  <div class="logo">Leadsorcy <small>by Outsorcy</small></div>
+  <a class="btn" href="https://leadsorcy.outsorcy.com">Talk to Outsorcy</a>
+</div></div>
+
+<header class="hero"><div class="wrap">
+  <div class="rv">
+    <div class="kicker">Growth Studio setup and workflow</div>
+    <h1>How Leadsorcy is set up, and how your SDRs work it.</h1>
+    <p class="lead">We provide the platform, the dialer and the setup. Your SDRs work a short list of companies that need you now.</p>
+    <div class="pills">
+      <span class="pill"><b>About 4 weeks</b> to launch</span>
+      <span class="pill"><b>14 working days</b> per company</span>
+      <span class="pill"><b>3 channels:</b> calls, email, LinkedIn</span>
     </div>
-    <div class="brand"><b>Leadsorcy</b>by Outsorcy</div>
-  </header>
+  </div>
+  <div class="market rv" id="market" data-s="0" role="img" aria-label="Your market narrows to the few companies worth calling">
+    <div class="mstage" id="mstage">Your market</div>
+    <div class="msub" id="msub">Every business that fits your ideal customer.</div>
+    <div class="dots" id="dots"></div>
+    <div class="mfoot" id="mfoot"><span><i></i></span><span><i></i></span><span><i></i></span></div>
+  </div>
+</div></header>
 
-  <section>
-    <h2><span class="n">01</span>What we provide</h2>
-    <p class="intro">One platform your reps work from, with one focused workflow: who to contact, why now, and what to do next.</p>
-    <div class="tools">
-      <div><b>Finding and ranking</b>A daily search for signs a company needs you now, ranked by how many signs it shows.</div>
-      <div><b>People and briefs</b>Verified contacts and a one-page brief on each company, built only from sourced facts.</div>
-      <div><b>Sequences</b>Calls, sales emails and LinkedIn in one 14-day cadence, plus a marketing track.</div>
-      <div><b>Dialer and LinkedIn</b>A built-in dialer with numbers we provide, and LinkedIn connected for every rep.</div>
-      <div><b>Email domains, if you need them</b>We can supply and warm up sending domains, or use the ones you already have.</div>
-      <div><b>CRM sync</b>Outreach activity flows one way into your CRM, where your team already works.</div>
+<section><div class="wrap">
+  <div class="rv">
+    <h2>Everything your reps need, in one platform.</h2>
+    <p class="lead">One focused workflow: who to contact, why now, and what to do next.</p>
+  </div>
+  <div class="grid3">
+    <div class="card rv"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></div><h3>Finding and ranking</h3><p>A daily search for signs a company needs you now, filtered to your fit and ranked by how many signs it shows.</p></div>
+    <div class="card rv"><div class="ic"><svg viewBox="0 0 24 24"><path d="M7 3.5h7l4 4v13H7z"/><path d="M14 3.5v4h4M10 12h5M10 15.5h5"/></svg></div><h3>People and briefs</h3><p>Verified contacts, never guessed, and a one-page brief on each company built only from dated, sourced facts.</p></div>
+    <div class="card rv"><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 6h10M4 12h16M4 18h7"/><circle cx="17" cy="6" r="2"/><circle cx="14" cy="18" r="2"/></svg></div><h3>Sequences</h3><p>Calls, sales emails and LinkedIn in one 14-day cadence, plus an automatic marketing track.</p></div>
+    <div class="card rv"><div class="ic"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a1 1 0 01-1 1A16 16 0 014 5a1 1 0 011-1z"/></svg></div><h3>Dialer and LinkedIn</h3><p>A built-in dialer with numbers we provide, and LinkedIn connected for every rep.</p></div>
+    <div class="card rv"><div class="ic"><svg viewBox="0 0 24 24"><rect x="3.5" y="5.5" width="17" height="13" rx="2"/><path d="M4 7l8 6 8-6"/></svg></div><h3>Email domains <span class="tag">Optional</span></h3><p>We supply and warm up sending domains, or use the ones you already have.</p></div>
+    <div class="card rv"><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 12h13M13 7l5 5-5 5"/><path d="M20.5 5v14"/></svg></div><h3>CRM sync</h3><p>Outreach activity flows one way into your CRM, so your team sees it where they already work.</p></div>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap two">
+  <div class="rv">
+    <div class="kicker">Email domains</div>
+    <h2>Outreach never goes out from your main domain.</h2>
+    <p class="lead">The address your customers already trust stays protected. You choose where the sending domains come from.</p>
+  </div>
+  <div class="fork rv">
+    <div class="main-dom"><span class="x">✕</span><span><b>yourcompany.com</b> is never used for outreach</span></div>
+    <div class="q">Do you already have warmed-up sales or marketing domains?</div>
+    <div class="paths">
+      <div class="path"><div class="yn">Yes</div><p><b>We send from yours.</b> If they are warmed up and ready, we use them.</p></div>
+      <div class="path"><div class="yn">No</div><p><b>We get them for you.</b> We buy, set up and warm new domains. Nothing for your IT team to do.</p></div>
     </div>
-  </section>
+    <div class="deadline"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><span>Tell us which by the time the SOW is signed, so warm-up starts right away.</span></div>
+  </div>
+</div></section>
 
-  <div class="grid2">
-    <section class="prose">
-      <h2><span class="n">02</span>Email domains</h2>
-      <p>We never send outreach from your main domain, so the address your customers already trust stays protected.</p>
-      <p><b>If you already have sales or marketing domains</b> that are warmed up and ready, we can send from those.</p>
-      <p><b>If you do not,</b> we buy new ones, set them up and warm them up for you. Nothing for your IT team to do.</p>
-      <p class="aside">Tell us which by the time the SOW is signed, so warm-up can start right away.</p>
-    </section>
+<section><div class="wrap two">
+  <div class="pool rv" role="img" aria-label="Calls rotate across a pool of numbers, and callbacks go to the account owner">
+    <div class="chips" id="chips"></div>
+    <div class="poolcap">Outbound calls rotate across the pool.</div>
+    <div class="callback">
+      <div class="who"><b>Prospect</b>calls back any number</div>
+      <div class="arrow"></div>
+      <div class="who owner"><b>Account owner</b>their SDR picks up</div>
+    </div>
+  </div>
+  <div class="rv">
+    <div class="kicker">Phone numbers</div>
+    <h2>A shared pool of numbers keeps your calls getting answered.</h2>
+    <div class="facts">
+      <div class="fact"><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 0114-5.3M20 12a8 8 0 01-14 5.3"/><path d="M18 3v4h-4M6 21v-4h4"/></svg></div><p><b>Rotation keeps numbers clean</b>Calls spread across our Twilio pool, so no single number gets flagged as spam.</p></div>
+      <div class="fact"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M5 20a7 7 0 0114 0"/></svg></div><p><b>Callbacks reach the right SDR</b>Whichever number a prospect dials back, the call goes to the SDR who owns that account.</p></div>
+      <div class="fact"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="3"/></svg></div><p><b>Recorded and logged</b>Every call is saved on the company's record, next to its emails and replies.</p></div>
+      <div class="fact"><div class="ic"><svg viewBox="0 0 24 24"><path d="M5 12l4.5 4.5L19 7"/></svg></div><p><b>Nothing to buy</b>We provide and manage the numbers.</p></div>
+    </div>
+  </div>
+</div></section>
 
-    <section class="prose">
-      <h2><span class="n">03</span>Phone numbers</h2>
-      <p>We provide and manage a shared pool of Twilio numbers. There is nothing for you to buy.</p>
-      <p><b>Calls rotate across the pool,</b> so no single number gets flagged as spam and your calls keep getting answered.</p>
-      <p><b>Callbacks go to the right person.</b> When a prospect calls back, the call goes to the SDR who owns that account, whichever number they dial.</p>
-      <p><b>Every call is recorded and logged</b> on the company's record, next to its emails and replies.</p>
-    </section>
+<section class="band"><div class="wrap">
+  <div class="rv">
+    <div class="kicker">Your first weeks</div>
+    <h2>Live in about four weeks, then reviewed with you.</h2>
+  </div>
+  <div class="tl" id="tl">
+    <div class="track"><i></i></div>
+    <div class="stops">
+      <div class="stop"><div class="when">Weeks 1 to 2</div><h3>Onboard</h3><p>Your onboarding interview in week 1, answered in the AI app you already use. Email domains are set up and warming.</p></div>
+      <div class="stop"><div class="when">Week 3</div><h3>Connect</h3><p>Your CRM, mailboxes, phone numbers and LinkedIn connected, and every rep has a seat.</p></div>
+      <div class="stop launch"><div class="when">Weeks 3 to 4</div><h3>Soft launch</h3><p>A readiness check, then launch at a lower volume and ramp up while we tune what is working.</p></div>
+      <div class="stop"><div class="when">Day 30 and day 45</div><h3>Review</h3><p>What works and what changes, fed back into Leadsorcy to sharpen the signals and the messaging.</p></div>
+    </div>
+  </div>
+  <div class="side rv"><svg viewBox="0 0 24 24" width="20" height="20" style="stroke:var(--blue);fill:none;stroke-width:1.8;flex:none"><circle cx="9" cy="8" r="3"/><path d="M3.5 19a5.5 5.5 0 0111 0M17 6v6M14 9h6"/></svg>Hiring your SDRs runs as its own track, alongside this setup.</div>
+</div></section>
+
+<section class="flow"><div class="wrap">
+  <div class="rv">
+    <h2>Every day, the platform prepares and your SDR reaches out.</h2>
+    <p class="lead">By the time your SDR logs in, the research is done. Their time goes to conversations.</p>
   </div>
 
-  <section>
-    <h2><span class="n">04</span>Your first weeks</h2>
-    <div class="timeline4">
-      <div><div class="when">Weeks 1 to 2</div><h3>Onboard</h3>Your onboarding interview in week 1: six short sections, answered in the AI app you already use. Email domains are set up and warming.</div>
-      <div><div class="when">Week 3</div><h3>Connect</h3>Your CRM, mailboxes, phone numbers and LinkedIn connected, and every rep has a seat.</div>
-      <div class="live"><div class="when">Weeks 3 to 4</div><h3>Soft launch</h3>A readiness check, then launch at a lower volume and ramp up while we tune what is working.</div>
-      <div><div class="when">Day 30 and day 45</div><h3>Review</h3>What works and what changes, fed back into Leadsorcy to sharpen signals and messaging.</div>
+  <div class="lane rv">
+    <div class="lanehead"><svg viewBox="0 0 24 24"><path d="M19 14.5A7.5 7.5 0 019.5 5a7.5 7.5 0 109.5 9.5z"/></svg>Overnight: Leadsorcy and AI</div>
+    <div class="pipe">
+      <div class="pstep"><b>Search</b>Job boards, reviews, ads and listings</div>
+      <div class="pstep"><b>Filter</b>Your industry, size and region</div>
+      <div class="pstep"><b>Rank</b>More signs and a closer fit rise to the top</div>
+      <div class="pstep"><b>Find people</b>The decision maker and others, emails verified</div>
+      <div class="pstep"><b>Brief</b>Why now, who to call first, the opening line</div>
     </div>
-    <p class="aside">Hiring your SDRs runs as its own track, alongside this setup.</p>
-  </section>
+  </div>
 
-  <section class="flow">
-    <h2><span class="n">05</span>The daily workflow</h2>
-    <div class="lane-label">Before your SDR starts · Leadsorcy and AI, overnight</div>
-    <div class="prep">
-      <div><b>Search</b>Job boards, reviews, ads and listings</div>
-      <div><b>Filter</b>Your industry, size and region</div>
-      <div><b>Rank</b>More signs and a closer fit rise to the top</div>
-      <div><b>Find people</b>The decision maker and others, emails verified</div>
-      <div><b>Brief</b>Why now, who to call first, the opening line</div>
-    </div>
-    <div class="lane-label">The outreach · 14 working days, 3 channels</div>
+  <div class="lane rv">
+    <div class="lanehead"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/></svg>The outreach: 14 working days, 3 channels</div>
+    <div class="ruler"><span>Day 1</span><span>Day 14</span></div>
     <div class="touches">
-      <div class="touch"><span class="num">FIRST</span><b>LinkedIn connection</b>Goes out as soon as the company qualifies and its people are found.<br><span class="who plat">Platform</span></div>
-      <div class="touch"><span class="num">THEN</span><b>Sales email</b>Introduces your company and says a call is coming.<br><span class="who sdr">SDR reviews</span></div>
-      <div class="touch"><span class="num">THEN</span><b>Calls</b>Two attempts a day, following up the email.<br><span class="who sdr">SDR</span></div>
-      <div class="touch"><span class="num">THROUGH DAY 14</span><b>Follow-ups</b>More sales emails and LinkedIn messages, plus short marketing emails on other days.<br><span class="who sdr">SDR</span> <span class="who plat">Platform</span></div>
-      <div class="touch reply"><span class="num">ANY DAY</span><b>A reply</b>Pauses everything for that company. Your SDR answers and books the meeting.<br><span class="who sdr">SDR</span></div>
+      <div class="touch"><div class="ord">First</div><b>LinkedIn connection</b>Goes out as soon as the company qualifies and its people are found.<br><span class="badge p">Platform</span></div>
+      <div class="touch"><div class="ord">Then</div><b>Sales email</b>Introduces your company and says a call is coming, so the call is expected.<br><span class="badge s">SDR reviews</span></div>
+      <div class="touch"><div class="ord">Then</div><b>Calls</b>Two attempts a day, following up the email.<br><span class="badge s">SDR</span></div>
+      <div class="touch"><div class="ord">Through day 14</div><b>Follow-ups</b>More sales emails and LinkedIn messages, plus short marketing emails on other days.<br><span class="badge s">SDR</span> <span class="badge p">Platform</span></div>
+      <div class="touch reply"><div class="ord">Any day</div><b><span class="pause"><i></i><i></i></span>A reply</b>Pauses everything for that company. Your SDR answers and books the meeting.<br><span class="badge s">SDR</span></div>
     </div>
-  </section>
+    <div class="legend"><span><span class="badge p">Platform</span> done automatically</span><span><span class="badge s">SDR</span> done by a person</span></div>
+  </div>
+</div></section>
 
-  <footer>
-    <span>Your SDRs are Outsorcy employees who work only for you. AI prepares the work. People send, answer and book.</span>
-    <span class="cta">Talk to Outsorcy · leadsorcy.outsorcy.com</span>
-  </footer>
+<section><div class="wrap">
+  <div class="rv">
+    <h2>A person stays in charge of every conversation.</h2>
+    <p class="lead">AI prepares the work. People send, answer and book.</p>
+  </div>
+  <div class="guards">
+    <div class="guard rv"><b>Verified emails</b><span>Checked, never guessed.</span></div>
+    <div class="guard rv"><b>Reviewed before sending</b><span>Your SDR reads every sales email.</span></div>
+    <div class="guard rv"><b>A reply pauses everything</b><span>Every email, call and message to that company stops.</span></div>
+    <div class="guard rv"><b>Stop means stop</b><span>A request to stop ends email and LinkedIn to that person.</span></div>
+    <div class="guard rv"><b>Customers left alone</b><span>Your customers and open deals are never contacted.</span></div>
+  </div>
+</div></section>
 
-</div>
+<div class="close"><div class="wrap">
+  <div>
+    <h2>Your SDRs are Outsorcy employees who work only for you.</h2>
+    <p>Outsorcy handles HR, payroll and compliance. You direct the work day to day.</p>
+  </div>
+  <a class="btn" href="https://leadsorcy.outsorcy.com">Talk to Outsorcy</a>
+</div></div>
+
+<script>
+{
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches || matchMedia('print').matches || /static/.test(location.hash);
+
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .12 });
+  document.querySelectorAll('.rv, #tl').forEach(el => still ? el.classList.add('in') : io.observe(el));
+
+  const market = document.getElementById('market');
+  const sign = [5, 13, 21, 30, 37, 44, 58, 66, 71, 83, 90, 99, 107, 118], hot = [21, 58, 90];
+  document.getElementById('dots').innerHTML = Array.from({ length: 128 }, (_, i) =>
+    `<span class="dot${sign.includes(i) ? ' sign' : ''}${hot.includes(i) ? ' hot' : ''}"></span>`).join('');
+  const stages = [
+    ['Your market', 'Every business that fits your ideal customer.'],
+    ['The signs', 'Hiring, reviews, ad spend and listings show who needs you now.'],
+    ['The few worth calling', 'Several signs together. Briefed and ready by morning.']
+  ];
+  const bars = [...document.querySelectorAll('#mfoot span')];
+  const show = n => {
+    market.dataset.s = n;
+    document.getElementById('mstage').textContent = stages[n][0];
+    document.getElementById('msub').textContent = stages[n][1];
+    bars.forEach((b, i) => { b.className = still || i < n ? 'done' : i === n ? 'on' : ''; });
+  };
+  let s = 0;
+  if (still) show(2);
+  else { show(0); setInterval(() => { s = (s + 1) % 3; show(s); }, 3200); }
+
+  const nums = ['+1 ••• 0142', '+1 ••• 0387', '+1 ••• 0519', '+1 ••• 0664', '+1 ••• 0721', '+1 ••• 0958'];
+  const chips = document.getElementById('chips');
+  chips.innerHTML = nums.map(n => `<div class="chip"><i></i>${n}</div>`).join('');
+  const cs = [...chips.children];
+  let c = 0;
+  cs[0].classList.add('live');
+  if (!still) setInterval(() => { cs[c].classList.remove('live'); c = (c + 1) % cs.length; cs[c].classList.add('live'); }, 1400);
+}
+</script>
 </body>
 </html>
