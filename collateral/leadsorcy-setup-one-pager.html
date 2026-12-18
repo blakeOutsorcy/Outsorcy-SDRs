@@ -167,8 +167,7 @@ section{padding:56px 0}
   .wrap{padding:0 8px}
   .hero{background:#fff;padding:8px 0 30px}
   section{padding:22px 0}
-  .flow{border-radius:14px}
-  .tlsec{break-before:page}
+  .flow{border-radius:14px;break-before:page}
   .band{border-radius:14px}
   .card,.lane,.two>*,.tl,.split,.outcomes,.funnel,.close{break-inside:avoid}
   .close{border-radius:14px;padding:26px 0;margin-top:10px}
@@ -193,27 +192,6 @@ section{padding:56px 0}
       <span class="pill"><b>About 4 weeks</b> to launch</span>
       <span class="pill"><b>14 working days</b> per company</span>
       <span class="pill"><b>3 channels:</b> calls, email, LinkedIn</span>
-    </div>
-  </div>
-  <div class="funnel">
-    <div class="panel p1">
-      <div class="step">Start</div>
-      <h3>Your market</h3>
-      <p>Every business that fits your ideal customer. Most are not ready to buy today.</p>
-      <div class="dots" data-n="72"></div>
-    </div>
-    <div class="panel p2">
-      <div class="step">Every day</div>
-      <h3>The signs</h3>
-      <p>Leadsorcy watches for public signs that a business needs what you sell, now.</p>
-      <div class="dots" data-n="72"></div>
-      <div class="signs"><span>Hiring for the role</span><span>Review complaints</span><span>Ad spend</span><span>Business listings</span></div>
-    </div>
-    <div class="panel p3">
-      <div class="step">By morning</div>
-      <h3>The few worth calling</h3>
-      <p>Several signs together point to a business that needs you now. Those are the ones your SDRs get.</p>
-      <div class="dots" data-n="72"></div>
     </div>
   </div>
 </div></header>
@@ -346,14 +324,5 @@ section{padding:56px 0}
   <a class="btn" href="https://leadsorcy.outsorcy.com">Talk to Outsorcy</a>
 </div></div>
 
-<script>
-{
-  const sign = [3, 9, 14, 22, 27, 33, 40, 46, 51, 58, 63, 69], hot = [14, 40, 58];
-  document.querySelectorAll('.dots').forEach(d => {
-    d.innerHTML = Array.from({ length: +d.dataset.n }, (_, i) =>
-      `<span class="dot${sign.includes(i) ? ' sign' : ''}${hot.includes(i) ? ' hot' : ''}"></span>`).join('');
-  });
-}
-</script>
 </body>
 </html>
