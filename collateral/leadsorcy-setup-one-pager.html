@@ -45,8 +45,7 @@ section{padding:56px 0}
 .dot{aspect-ratio:1;border-radius:50%;background:#7f93d8;opacity:.8}
 .p2 .dot{opacity:.22}.p2 .dot.sign{opacity:1;background:#fff}
 .p3 .dot{opacity:.08}.p3 .dot.sign{opacity:.3;background:#c9d4ff}
-.p3 .dot.hot{opacity:1;background:#fff;transform:scale(1.35);box-shadow:0 0 0 4px rgba(92,124,255,.65);animation:pulse 2.4s ease-in-out infinite}
-@keyframes pulse{50%{box-shadow:0 0 0 7px rgba(92,124,255,.25)}}
+.p3 .dot.hot{opacity:1;background:#fff;transform:scale(1.35);box-shadow:0 0 0 4px rgba(92,124,255,.65)}
 .signs{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
 .signs span{font-size:12px;background:rgba(255,255,255,.1);border-radius:4px;padding:3px 8px;color:#dfe5fb}
 
@@ -80,12 +79,9 @@ section{padding:56px 0}
 /* timeline */
 .tl{margin-top:34px}
 .track{position:relative;height:6px;background:var(--line);border-radius:3px}
-.track i{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--blue);border-radius:3px;transition:width 2.4s cubic-bezier(.3,.7,.3,1)}
-.tl.in .track i{width:100%}
+.track i{position:absolute;left:0;top:0;bottom:0;width:100%;background:var(--blue);border-radius:3px}
 .stops{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:-13px}
-.stop{position:relative;padding-top:32px;opacity:0;transform:translateY(10px);transition:opacity .6s,transform .6s}
-.tl.in .stop{opacity:1;transform:none}
-.tl.in .stop:nth-child(2){transition-delay:.5s}.tl.in .stop:nth-child(3){transition-delay:1s}.tl.in .stop:nth-child(4){transition-delay:1.5s}
+.stop{position:relative;padding-top:32px}
 .stop::before{content:"";position:absolute;top:0;left:0;width:20px;height:20px;border-radius:50%;background:#fff;border:4px solid var(--blue)}
 .stop.launch::before{background:var(--blue);box-shadow:0 0 0 6px var(--sky)}
 .when{font-size:14px;font-weight:600;color:var(--blue);margin-bottom:2px}
@@ -99,11 +95,9 @@ section{padding:56px 0}
 .lanehead{display:flex;align-items:center;gap:10px;font-weight:600;font-size:15px;color:#c9d4ff;margin-bottom:14px}
 .lanehead svg{width:20px;height:20px;stroke:#c9d4ff;fill:none;stroke-width:1.8}
 .pipe{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}
-.pstep{background:rgba(255,255,255,.07);padding:14px 22px 14px 26px;font-size:14px;color:#c9d2ee;clip-path:polygon(0 0,calc(100% - 14px) 0,100% 50%,calc(100% - 14px) 100%,0 100%,14px 50%);animation:glow 6s infinite}
+.pstep{background:rgba(255,255,255,.07);padding:14px 22px 14px 26px;font-size:14px;color:#c9d2ee;clip-path:polygon(0 0,calc(100% - 14px) 0,100% 50%,calc(100% - 14px) 100%,0 100%,14px 50%)}
 .pstep:first-child{clip-path:polygon(0 0,calc(100% - 14px) 0,100% 50%,calc(100% - 14px) 100%,0 100%);padding-left:16px}
 .pstep b{display:block;color:#fff;font-size:16px;margin-bottom:2px}
-.pstep:nth-child(2){animation-delay:1.2s}.pstep:nth-child(3){animation-delay:2.4s}.pstep:nth-child(4){animation-delay:3.6s}.pstep:nth-child(5){animation-delay:4.8s}
-@keyframes glow{0%,14%{background:rgba(92,124,255,.55)}24%,100%{background:rgba(255,255,255,.07)}}
 .ruler{display:flex;justify-content:space-between;font-size:13px;color:#8fa0d6;margin-bottom:10px;border-bottom:1px solid rgba(255,255,255,.15);padding-bottom:6px}
 .touches{display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) minmax(0,1.1fr);gap:14px}
 .touch{background:rgba(255,255,255,.07);border-radius:10px;padding:16px;font-size:14px;color:#c9d2ee}
@@ -115,8 +109,7 @@ section{padding:56px 0}
 .touch.reply{background:var(--blue);color:#e1e8ff}
 .touch.reply .ord{color:#cfdaff}
 .pause{display:inline-flex;gap:3px;margin-right:7px;vertical-align:-1px}
-.pause i{width:4px;height:14px;background:#fff;border-radius:1px;animation:blink 1.4s infinite}
-@keyframes blink{50%{opacity:.35}}
+.pause i{width:4px;height:14px;background:#fff;border-radius:1px}
 .legend{display:flex;flex-wrap:wrap;gap:18px;margin-top:16px;font-size:14px;color:#b9c4ea}
 .legend span{display:flex;align-items:center;gap:7px}
 .legend .badge{margin:0}
@@ -147,8 +140,6 @@ section{padding:56px 0}
 .close p{color:#c9d2ee;margin-top:8px}
 .close .btn{background:#fff;color:var(--blue)}
 
-.rv{opacity:0;transform:translateY(18px);transition:opacity .7s,transform .7s}
-.rv.in{opacity:1;transform:none}
 
 @media (max-width:900px){
   .htop,.two,.split{grid-template-columns:minmax(0,1fr);gap:24px}
@@ -170,15 +161,8 @@ section{padding:56px 0}
   .grid3,.paths,.touches,.stops,.facts,.outcomes{grid-template-columns:minmax(0,1fr)}
   .bar .btn{display:none}
 }
-@media (prefers-reduced-motion:reduce){
-  *,*::before,*::after{animation:none!important;transition:none!important}
-  .rv,.stop{opacity:1;transform:none}
-  .track i{width:100%}
-}
 @media print{
-  *,*::before,*::after{animation:none!important;transition:none!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-  .rv,.stop{opacity:1!important;transform:none!important}
-  .track i{width:100%!important}
+  *,*::before,*::after{-webkit-print-color-adjust:exact;print-color-adjust:exact}
   .bar{display:none}
   .wrap{padding:0 8px}
   .hero{background:#fff;padding:8px 0 30px}
@@ -199,7 +183,7 @@ section{padding:56px 0}
 </div></div>
 
 <header class="hero"><div class="wrap">
-  <div class="htop rv">
+  <div class="htop">
     <div>
       <div class="kicker">Growth Studio setup and workflow</div>
       <h1>How Leadsorcy is set up, and how your SDRs work it.</h1>
@@ -211,7 +195,7 @@ section{padding:56px 0}
       <span class="pill"><b>3 channels:</b> calls, email, LinkedIn</span>
     </div>
   </div>
-  <div class="funnel rv">
+  <div class="funnel">
     <div class="panel p1">
       <div class="step">Start</div>
       <h3>Your market</h3>
@@ -235,22 +219,22 @@ section{padding:56px 0}
 </div></header>
 
 <section><div class="wrap">
-  <div class="rv">
+  <div>
     <h2>Everything your reps need, in one platform.</h2>
     <p class="lead">One focused workflow: who to contact, why now, and what to do next.</p>
   </div>
   <div class="grid3">
-    <div class="card rv"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></div><h3>Finding and ranking</h3><p>A daily search for signs a company needs you now, filtered to your fit and ranked by how many signs it shows.</p></div>
-    <div class="card rv"><div class="ic"><svg viewBox="0 0 24 24"><path d="M7 3.5h7l4 4v13H7z"/><path d="M14 3.5v4h4M10 12h5M10 15.5h5"/></svg></div><h3>People and briefs</h3><p>Verified contacts and a one-page brief on each company, built only from relevant, recent, sourced facts.</p></div>
-    <div class="card rv"><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 6h10M4 12h16M4 18h7"/><circle cx="17" cy="6" r="2"/><circle cx="14" cy="18" r="2"/></svg></div><h3>Sequences</h3><p>Calls, emails and LinkedIn in a 14-day cadence, plus an automatic marketing track.</p></div>
-    <div class="card rv"><div class="ic"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a1 1 0 01-1 1A16 16 0 014 5a1 1 0 011-1z"/></svg></div><h3>Dialer and LinkedIn</h3><p>A built-in dialer with numbers we provide, and LinkedIn connection requests and messaging for every rep.</p></div>
-    <div class="card rv"><div class="ic"><svg viewBox="0 0 24 24"><rect x="3.5" y="5.5" width="17" height="13" rx="2"/><path d="M4 7l8 6 8-6"/></svg></div><h3>Email domains <span class="tag">Optional</span></h3><p>We supply and warm up sending domains, or use the ones you already have.</p></div>
-    <div class="card rv"><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 12h13M13 7l5 5-5 5"/><path d="M20.5 5v14"/></svg></div><h3>CRM sync</h3><p>Outreach activity flows one way into your CRM, so your team sees it where they already work.</p></div>
+    <div class="card"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></div><h3>Finding and ranking</h3><p>A daily search for signs a company needs you now, filtered to your fit and ranked by how many signs it shows.</p></div>
+    <div class="card"><div class="ic"><svg viewBox="0 0 24 24"><path d="M7 3.5h7l4 4v13H7z"/><path d="M14 3.5v4h4M10 12h5M10 15.5h5"/></svg></div><h3>People and briefs</h3><p>Verified contacts and a one-page brief on each company, built only from relevant, recent, sourced facts.</p></div>
+    <div class="card"><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 6h10M4 12h16M4 18h7"/><circle cx="17" cy="6" r="2"/><circle cx="14" cy="18" r="2"/></svg></div><h3>Sequences</h3><p>Calls, emails and LinkedIn in a 14-day cadence, plus an automatic marketing track.</p></div>
+    <div class="card"><div class="ic"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a1 1 0 01-1 1A16 16 0 014 5a1 1 0 011-1z"/></svg></div><h3>Dialer and LinkedIn</h3><p>A built-in dialer with numbers we provide, and LinkedIn connection requests and messaging for every rep.</p></div>
+    <div class="card"><div class="ic"><svg viewBox="0 0 24 24"><rect x="3.5" y="5.5" width="17" height="13" rx="2"/><path d="M4 7l8 6 8-6"/></svg></div><h3>Email domains <span class="tag">Optional</span></h3><p>We supply and warm up sending domains, or use the ones you already have.</p></div>
+    <div class="card"><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 12h13M13 7l5 5-5 5"/><path d="M20.5 5v14"/></svg></div><h3>CRM sync</h3><p>Outreach activity flows one way into your CRM, so your team sees it where they already work.</p></div>
   </div>
 </div></section>
 
 <section class="band"><div class="wrap two">
-  <div class="rv">
+  <div>
     <div class="kicker">Email domains</div>
     <h2>Outreach goes out from domains built for it.</h2>
     <p class="lead">We send from separate sending domains, never your main one, so the address your customers already trust stays protected.</p>
@@ -260,7 +244,7 @@ section{padding:56px 0}
       <div class="path"><div class="yn">No</div><p><b>We get them for you.</b> We buy, set up and warm new domains. Nothing for your IT team to do.</p></div>
     </div>
   </div>
-  <div class="rv">
+  <div>
     <div class="kicker">Phone numbers</div>
     <h2>A shared pool of numbers keeps your calls getting answered.</h2>
     <div class="facts">
@@ -273,7 +257,7 @@ section{padding:56px 0}
 </div></section>
 
 <section class="tlsec"><div class="wrap">
-  <div class="rv">
+  <div>
     <div class="kicker">Your first weeks</div>
     <h2>Live in about four weeks, then reviewed with you.</h2>
   </div>
@@ -289,11 +273,11 @@ section{padding:56px 0}
 </div></section>
 
 <section class="flow"><div class="wrap">
-  <div class="rv">
+  <div>
     <h2>Every day, the platform prepares and your SDR reaches out.</h2>
     <p class="lead">By the time your SDR logs in, the research is done. Their time goes to conversations.</p>
   </div>
-  <div class="lane rv">
+  <div class="lane">
     <div class="lanehead"><svg viewBox="0 0 24 24"><path d="M19 14.5A7.5 7.5 0 019.5 5a7.5 7.5 0 109.5 9.5z"/></svg>Overnight: Leadsorcy and AI</div>
     <div class="pipe">
       <div class="pstep"><b>Search</b>Job boards, reviews, ads and listings</div>
@@ -303,7 +287,7 @@ section{padding:56px 0}
       <div class="pstep"><b>Brief</b>Why now, who to call first, the opening line</div>
     </div>
   </div>
-  <div class="lane rv">
+  <div class="lane">
     <div class="lanehead"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/></svg>The outreach: 14 working days, 3 channels</div>
     <div class="ruler"><span>Day 1</span><span>Day 14</span></div>
     <div class="touches">
@@ -318,12 +302,12 @@ section{padding:56px 0}
 </div></section>
 
 <section><div class="wrap">
-  <div class="rv">
+  <div>
     <div class="kicker">The result</div>
     <h2>Focused outbound: your reps sell the whole day.</h2>
     <p class="lead">Most of an SDR's week goes to research, list building and admin. Leadsorcy takes that work, so every hour your reps spend is spent selling.</p>
   </div>
-  <div class="split rv">
+  <div class="split">
     <div class="col ai">
       <div class="colhead"><h3>Leadsorcy handles<small>The work that eats an SDR's day</small></h3></div>
       <ul>
@@ -348,9 +332,9 @@ section{padding:56px 0}
     </div>
   </div>
   <div class="outcomes">
-    <div class="out rv"><b>Right companies, right time</b><span>Every call goes to a business showing it needs you now, not a cold list.</span></div>
-    <div class="out rv"><b>Better first conversations</b><span>Your SDR opens with a specific, recent reason to talk, straight from the brief.</span></div>
-    <div class="out rv"><b>Full visibility</b><span>Every call, email and reply on one record, and in your CRM.</span></div>
+    <div class="out"><b>Right companies, right time</b><span>Every call goes to a business showing it needs you now, not a cold list.</span></div>
+    <div class="out"><b>Better first conversations</b><span>Your SDR opens with a specific, recent reason to talk, straight from the brief.</span></div>
+    <div class="out"><b>Full visibility</b><span>Every call, email and reply on one record, and in your CRM.</span></div>
   </div>
 </div></section>
 
@@ -364,10 +348,6 @@ section{padding:56px 0}
 
 <script>
 {
-  const still = matchMedia('(prefers-reduced-motion: reduce)').matches || matchMedia('print').matches || /static/.test(location.hash);
-  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .12 });
-  document.querySelectorAll('.rv, #tl').forEach(el => still ? el.classList.add('in') : io.observe(el));
-
   const sign = [3, 9, 14, 22, 27, 33, 40, 46, 51, 58, 63, 69], hot = [14, 40, 58];
   document.querySelectorAll('.dots').forEach(d => {
     d.innerHTML = Array.from({ length: +d.dataset.n }, (_, i) =>
