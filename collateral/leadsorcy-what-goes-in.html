@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What goes into Leadsorcy</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600&family=Inter:wght@400;500;600&display=swap">
+<style>
+:root{--ink:#121726;--muted:#5b6275;--blue:#0a3eff;--sky:#e8eeff;--navy:#0d1f5c;--line:#e2e6ef;--soft:#f5f7fb;--mkt:#0a3eff;--sales:#0d1f5c;--ops:#6b7389}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{background:#fff;color:var(--ink);font:16px/1.55 Inter,ui-sans-serif,system-ui,sans-serif}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;font-weight:500;letter-spacing:-0.015em;line-height:1.08}
+h1{font-size:50px}
+h2{font-size:32px;margin-bottom:8px}
+h3{font-size:18px;font-weight:600;margin-bottom:4px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 8px}
+section{padding:24px 0}
+.lead{font-size:18px;color:var(--muted);margin-top:10px;max-width:72ch}
+.kicker{color:var(--blue);font-weight:600;font-size:15px;margin-bottom:8px}
+.ic{width:40px;height:40px;border-radius:10px;background:var(--sky);display:grid;place-items:center;flex:none}
+.ic svg{width:22px;height:22px;stroke:var(--blue);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+
+/* hero */
+.hero{padding:8px 0 22px}
+.htop{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:40px;align-items:end}
+.claim{background:var(--navy);color:#fff;border-radius:14px;padding:22px 24px}
+.claim b{display:block;font-family:"Inter Tight",sans-serif;font-size:21px;font-weight:500;margin-bottom:6px}
+.claim p{color:#c9d2ee;font-size:15px}
+
+/* inputs table */
+.inputs{margin-top:20px;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.row{display:grid;grid-template-columns:44px minmax(0,1.15fr) 120px minmax(0,1.5fr) minmax(0,1.3fr);gap:18px;align-items:start;padding:14px 20px;border-top:1px solid var(--line)}
+.row:first-child{border-top:0}
+.row.head{background:var(--soft);font-size:13px;font-weight:600;color:var(--muted);padding:10px 20px}
+.num{width:28px;height:28px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font-weight:600;font-size:14px}
+.row h3{font-size:17px;margin:2px 0 0}
+.row .q{font-size:14px;color:var(--muted)}
+.row .does{font-size:14px}
+.own{display:flex;flex-wrap:wrap;gap:5px;margin-top:3px}
+.own span{font-size:12px;font-weight:600;padding:3px 8px;border-radius:4px;color:#fff}
+.own .m{background:var(--mkt)}.own .s{background:var(--sales)}.own .o{background:var(--ops)}
+.tally{display:flex;gap:18px;align-items:center;margin-top:14px;font-size:14px;color:var(--muted);flex-wrap:wrap}
+.bar{display:flex;height:10px;border-radius:5px;overflow:hidden;width:260px}
+.bar i{display:block}
+
+/* docs */
+.docs{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:16px;margin-top:16px}
+.box{border:1px solid var(--line);border-radius:12px;padding:18px 20px;display:flex;gap:14px}
+.box p{color:var(--muted);font-size:15px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.chips span{font-size:13px;background:var(--soft);border-radius:4px;padding:4px 9px}
+.box.no{background:var(--soft);border-style:dashed}
+.box.no .ic{background:#fff}
+
+/* flow */
+.flow{background:var(--navy);color:#fff;border-radius:14px;padding:26px 28px}
+.flow h2{color:#fff}
+.flow .lead{color:#b9c4ea}
+.stages{display:grid;grid-template-columns:minmax(0,1fr) 28px minmax(0,1.2fr) 28px minmax(0,1.3fr);align-items:stretch;margin-top:20px}
+.stage{background:rgba(255,255,255,.07);border-radius:10px;padding:16px 18px;font-size:14px;color:#c9d2ee}
+.stage .t{font-size:13px;font-weight:600;color:#8fa8ff;margin-bottom:4px}
+.stage h3{color:#fff;font-size:18px}
+.stage ul{list-style:none;margin-top:8px;display:grid;gap:5px}
+.stage li::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:#8fa8ff;margin-right:8px;vertical-align:2px}
+.arrow{display:grid;place-items:center;color:#8fa8ff;font-size:20px}
+.tracks{display:grid;gap:8px;margin-top:8px}
+.track{border-radius:8px;padding:9px 12px;font-size:13.5px}
+.track b{display:block;font-size:14.5px;color:#fff}
+.track.mk{background:rgba(92,124,255,.35)}
+.track.sd{background:rgba(255,255,255,.12)}
+
+/* cover fire */
+.cover{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:36px;align-items:center}
+.days{border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.dhead{display:flex;justify-content:space-between;font-size:13px;color:var(--muted);margin-bottom:8px}
+.lane{display:grid;grid-template-columns:96px repeat(10,minmax(0,1fr));gap:4px;align-items:center;margin-bottom:6px;font-size:13px;font-weight:600}
+.lane span{height:24px;border-radius:4px;background:var(--soft)}
+.lane .m{background:var(--blue)}
+.lane .e{background:var(--navy)}
+.lane .c{background:#8fa8ff}
+.lane .l{background:#c9d4ff}
+.dnote{font-size:13px;color:var(--muted);margin-top:8px}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;color:var(--muted);margin-top:10px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.points{display:grid;gap:12px;margin-top:14px}
+.pt{display:flex;gap:12px}
+.pt .ic{width:36px;height:36px}
+.pt .ic svg{width:19px;height:19px}
+.pt p{color:var(--muted);font-size:15px}
+.pt b{display:block;color:var(--ink)}
+
+/* loop */
+.loopwrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:36px;align-items:center}
+.loop{display:grid;grid-template-columns:1fr 1fr;gap:10px;position:relative}
+.ls{background:var(--soft);border-radius:12px;padding:16px 22px;font-size:14px;color:var(--muted);position:relative}
+.ls .n{font-size:13px;font-weight:600;color:var(--blue)}
+.ls h3{color:var(--ink);font-size:17px}
+.ls.hl{background:var(--blue);color:#dbe3ff}
+.ls.hl .n{color:#cfdaff}.ls.hl h3{color:#fff}
+.loopmid{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:44px;height:44px;border-radius:50%;background:#fff;border:3px solid var(--blue);display:grid;place-items:center}
+.loopmid svg{width:22px;height:22px;stroke:var(--blue);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.learn{list-style:none;display:grid;gap:8px;margin-top:12px}
+.learn li{display:flex;gap:10px;font-size:15px}
+.learn li b{color:var(--blue);font-weight:600;min-width:20px}
+
+/* outcomes */
+.outs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:16px}
+.out{border-top:3px solid var(--blue);padding-top:10px}
+.out b{display:block;font-family:"Inter Tight",sans-serif;font-size:18px;font-weight:600;margin-bottom:3px}
+.out span{color:var(--muted);font-size:14.5px}
+
+.p2{break-before:page}
+section,.flow,.inputs,.docs,.cover,.loopwrap,.outs{break-inside:avoid}
+</style>
+</head>
+<body>
+
+<header class="hero"><div class="wrap">
+  <div class="htop">
+    <div>
+      <div class="kicker">Leadsorcy · What goes in</div>
+      <h1>Leadsorcy runs on your marketing.</h1>
+      <p class="lead">Your ICP, your buying signals, your messaging and your proof. Marketing defines them once in onboarding. Leadsorcy works them every day and shows your SDRs which accounts are ready for a conversation now.</p>
+    </div>
+    <div class="claim"><b>Marketing decides who and what. Leadsorcy adds when.</b><p>The targeting, the angles and the wording all start with your team. What Leadsorcy adds is timing: which of those accounts shows a reason to talk this week.</p></div>
+  </div>
+</div></header>
+
+<section><div class="wrap">
+  <h2>Six inputs, set in one onboarding conversation.</h2>
+  <p class="lead">Each one drives a specific part of the engine. Most of them are work your marketing team has already done.</p>
+  <div class="inputs">
+    <div class="row head"><span></span><span>Input</span><span>Usually owned by</span><span>What we ask</span><span>What Leadsorcy does with it</span></div>
+    <div class="row"><span class="num">1</span><div><h3>Who to target</h3></div><div class="own"><span class="m">Marketing</span></div><div class="q">Regions, industries, company size, other fit rules, and who to never contact.</div><div class="does">Becomes the filters on every daily search. Bad fits are cut before anyone sees them.</div></div>
+    <div class="row"><span class="num">2</span><div><h3>Who to reach</h3></div><div class="own"><span class="m">Marketing</span><span class="s">Sales</span></div><div class="q">The title that decides, who else should hear from you, and the titles that look right but never buy.</div><div class="does">Picks the people at each account and the angle each one gets.</div></div>
+    <div class="row"><span class="num">3</span><div><h3>What to watch for</h3></div><div class="own"><span class="m">Marketing</span></div><div class="q">The buying signals that matter, in order. Competitors, tools and titles to watch by name. Where your buyers talk about the problem.</div><div class="does">Sets the signals Leadsorcy watches and how accounts are ranked. More signals, higher on the list.</div></div>
+    <div class="row"><span class="num">4</span><div><h3>Your offer and message</h3></div><div class="own"><span class="m">Marketing</span></div><div class="q">How aware buyers are, the first offer, the steps to a signed deal, customer stories, words to avoid, and who approves the wording.</div><div class="does">Shapes every brief, email angle and call opener. Your approver signs off the wording before anything sends.</div></div>
+    <div class="row"><span class="num">5</span><div><h3>Your CRM</h3></div><div class="own"><span class="o">Sales ops</span></div><div class="q">Which CRM, who can grant access, and where any do-not-contact lists live.</div><div class="does">Keeps customers and open deals out. Outreach activity flows back into your CRM.</div></div>
+    <div class="row"><span class="num">6</span><div><h3>Your team</h3></div><div class="own"><span class="s">Sales</span></div><div class="q">Who reaches out, their hours and time zone, and which channels they use.</div><div class="does">Sets the senders, the calling hours and the channel mix.</div></div>
+  </div>
+  <div class="tally"><div class="bar"><i style="width:58%;background:var(--mkt)"></i><i style="width:25%;background:var(--sales)"></i><i style="width:17%;background:var(--ops)"></i></div><span>Of the six inputs, four are mostly marketing's. Sales and sales ops fill in the rest.</span></div>
+
+  <div class="docs">
+    <div class="box"><div class="ic"><svg viewBox="0 0 24 24"><path d="M7 3.5h7l4 4v13H7z"/><path d="M14 3.5v4h4M10 12h5M10 15.5h5"/></svg></div><div><h3>Bring what you already have</h3><p>Answer in your own words, and attach the documents that already say it. The onboarding form takes files.</p><div class="chips"><span>Messaging guide</span><span>Personas</span><span>Positioning</span><span>Case studies</span><span>Sales decks</span><span>Battlecards</span></div></div></div>
+    <div class="box no"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M6 6l12 12"/></svg></div><div><h3>Not needed</h3><p>Customer lists, contact exports, call recordings or passwords. Your customers and open deals come from the CRM connection.</p></div></div>
+  </div>
+</div></section>
+
+<section class="p2"><div class="wrap">
+  <div class="flow">
+    <h2>How your inputs become the day's list.</h2>
+    <p class="lead">Your inputs go in once and are updated as you learn. Leadsorcy works them every day.</p>
+    <div class="stages">
+      <div class="stage"><div class="t">You set</div><h3>Your inputs</h3><ul><li>ICP and exclusions</li><li>Personas</li><li>Buying signals</li><li>Messaging and proof</li></ul></div>
+      <div class="arrow">→</div>
+      <div class="stage"><div class="t">Leadsorcy, every day</div><h3>Find the timing</h3><ul><li>Searches for your signals</li><li>Filters to your ICP</li><li>Ranks by signals and fit</li><li>Finds the people in your personas</li><li>Writes a brief using your angles</li></ul></div>
+      <div class="arrow">→</div>
+      <div class="stage"><div class="t">Two coordinated tracks</div><h3>Reach the account</h3><div class="tracks"><div class="track mk"><b>Marketing track</b>Short emails in your voice, sent automatically</div><div class="track sd"><b>Sales track</b>Your SDR calls, emails and connects on LinkedIn</div></div></div>
+    </div>
+  </div>
+</div></section>
+
+<section><div class="wrap cover">
+  <div>
+    <div class="kicker">Marketing stays in the conversation</div>
+    <h2>The SDR's call is not the only touch.</h2>
+    <p class="lead">Every account Leadsorcy surfaces also gets a marketing track, written from your messaging and approved by your team.</p>
+    <div class="points">
+      <div class="pt"><div class="ic"><svg viewBox="0 0 24 24"><rect x="3.5" y="5.5" width="17" height="13" rx="2"/><path d="M4 7l8 6 8-6"/></svg></div><p><b>Cover fire on the same accounts</b>Short marketing emails on working days, from separate sending addresses, never on a day a sales email goes out.</p></div>
+      <div class="pt"><div class="ic"><svg viewBox="0 0 24 24"><path d="M5 12l4.5 4.5L19 7"/></svg></div><p><b>Your voice, your sign-off</b>The wording comes from your messaging, and the approver you name signs it off.</p></div>
+      <div class="pt"><div class="ic"><svg viewBox="0 0 24 24"><path d="M9 5v14M15 5v14"/></svg></div><p><b>One reply pauses everything</b>A reply from anyone at the account stops both tracks, so nobody gets mixed messages.</p></div>
+      <div class="pt"><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h10M4 18h6"/></svg></div><p><b>Timing set with you</b>The length, channels and timing of both tracks are set to fit your process.</p></div>
+    </div>
+  </div>
+  <div class="days">
+    <div class="dhead"><span>Example: the first two weeks on one account</span><span>Working days</span></div>
+    <div class="lane"><span style="background:none">Marketing</span><span class="m"></span><span></span><span class="m"></span><span></span><span class="m"></span><span></span><span class="m"></span><span></span><span class="m"></span><span></span></div>
+    <div class="lane"><span style="background:none">Sales email</span><span></span><span class="e"></span><span></span><span class="e"></span><span></span><span class="e"></span><span></span><span class="e"></span><span></span><span class="e"></span></div>
+    <div class="lane"><span style="background:none">Calls</span><span></span><span class="c"></span><span class="c"></span><span class="c"></span><span class="c"></span><span class="c"></span><span class="c"></span><span class="c"></span><span class="c"></span><span class="c"></span></div>
+    <div class="lane"><span style="background:none">LinkedIn</span><span class="l"></span><span></span><span></span><span class="l"></span><span></span><span></span><span class="l"></span><span></span><span></span><span></span></div>
+    <div class="legend"><span><i style="background:var(--blue)"></i>Marketing email</span><span><i style="background:var(--navy)"></i>Sales email</span><span><i style="background:#8fa8ff"></i>Calls</span><span><i style="background:#c9d4ff"></i>LinkedIn</span></div>
+    <p class="dnote">Illustrative only. The pattern is set with you in onboarding.</p>
+  </div>
+</div></section>
+
+<section><div class="wrap loopwrap">
+  <div>
+    <div class="kicker">It gets sharper every cycle</div>
+    <h2>Results flow back to marketing.</h2>
+    <p class="lead">Every call, email, reply and meeting is recorded on the account, next to the signals that put it on the list. That tells your team what to change next.</p>
+    <ul class="learn">
+      <li><b>→</b>Which signals turn into meetings, and which only add noise</li>
+      <li><b>→</b>Which industries, sizes and titles convert</li>
+      <li><b>→</b>Which angles get replies, and what prospects say back</li>
+      <li><b>→</b>Where to look next: a new signal, a new filter, a new segment</li>
+    </ul>
+  </div>
+  <div class="loop">
+    <div class="ls"><div class="n">1</div><h3>Set</h3>Marketing defines the ICP, signals and message.</div>
+    <div class="ls"><div class="n">2</div><h3>Run</h3>Leadsorcy finds the timing. Both tracks reach out.</div>
+    <div class="ls hl"><div class="n">4</div><h3>Adjust</h3>Keep the signals and angles that book meetings. Drop or replace the rest.</div>
+    <div class="ls"><div class="n">3</div><h3>Read</h3>Reviewed together at 30 and 45 days, then on a regular rhythm. Your team can read the data directly too.</div>
+    <div class="loopmid"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 0114-5.3M20 12a8 8 0 01-14 5.3"/><path d="M18 3v4h-4M6 21v-4h4"/></svg></div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <h2>What marketing gets from it.</h2>
+  <div class="outs">
+    <div class="out"><b>Your ICP, worked daily</b><span>The targeting your team built is searched every day, not handed off once as a list.</span></div>
+    <div class="out"><b>Timing on top of fit</b><span>Outreach goes to accounts that fit and are showing a reason to buy now.</span></div>
+    <div class="out"><b>Your message in market</b><span>Sales and marketing touches tell the same story, in your words.</span></div>
+    <div class="out"><b>Feedback from the field</b><span>Real replies and meetings show which signals and angles work, to feed your next campaign.</span></div>
+  </div>
+</div></section>
+
+</body>
+</html>
