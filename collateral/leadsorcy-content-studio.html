@@ -14,13 +14,13 @@ h1{font-size:50px}
 h2{font-size:32px;margin-bottom:8px}
 h3{font-size:18px;font-weight:600;margin-bottom:4px}
 .wrap{max-width:1180px;margin:0 auto;padding:0 8px}
-section{padding:18px 0}
+section{padding:12px 0}
 .lead{font-size:18px;color:var(--muted);margin-top:10px;max-width:72ch}
 .kicker{color:var(--blue);font-weight:600;font-size:15px;margin-bottom:8px}
 .ic{width:40px;height:40px;border-radius:10px;background:var(--sky);display:grid;place-items:center;flex:none}
 .ic svg{width:22px;height:22px;stroke:var(--blue);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .hero{padding:8px 0 10px}
-.hero .wrap>*{max-width:860px}
+.hero .wrap>*{max-width:960px}
 
 /* foundation */
 .found{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr) minmax(0,1fr);gap:0;align-items:stretch;margin-top:18px}
@@ -42,17 +42,21 @@ section{padding:18px 0}
 .arr{display:flex;justify-content:space-between;font-size:13px;color:var(--muted);margin-top:8px;padding:0 6px}
 
 /* journey */
-.journey{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:18px;counter-reset:j}
-.step{border-radius:12px;padding:16px 16px 18px;background:var(--soft);font-size:14px;color:var(--muted);position:relative}
-.step .who{display:inline-block;font-size:11.5px;font-weight:600;padding:2px 8px;border-radius:4px;margin-bottom:8px}
+.journey{display:grid;grid-template-columns:118px repeat(4,minmax(0,1fr)) minmax(0,1.15fr);grid-template-rows:auto auto;gap:10px;margin-top:18px}
+.lane{display:flex;flex-direction:column;justify-content:center;font-size:13px;color:var(--muted);line-height:1.35}
+.lane .who{align-self:flex-start}
+.step{border-radius:12px;padding:14px 14px 16px;background:var(--soft);font-size:13.5px;color:var(--muted);position:relative}
+.who{display:inline-block;font-size:11.5px;font-weight:600;padding:2px 8px;border-radius:4px;margin-bottom:6px}
 .who.ls{background:var(--navy);color:#fff}
 .who.cs{background:var(--blue);color:#fff}
 .who.sdr{background:#fff;color:var(--navy);border:1px solid var(--line)}
-.step h3{color:var(--ink);font-size:17px}
-.step .n{position:absolute;top:14px;right:14px;font-family:"Inter Tight",sans-serif;font-size:24px;font-weight:600;color:#c9d4ff}
-.step.hl{background:var(--blue);color:#dbe3ff}
-.step.hl h3{color:#fff}.step.hl .n{color:rgba(255,255,255,.35)}
-.step.hl .who.sdr{border-color:transparent}
+.step h3{color:var(--ink);font-size:16px;margin-bottom:4px}
+.step .n{font-family:"Inter Tight",sans-serif;font-size:12px;font-weight:600;color:var(--blue);letter-spacing:.06em;display:block;margin-bottom:4px}
+.step.ls .n{color:var(--navy)}
+.step.hl{background:var(--blue);color:#dbe3ff;grid-column:6;grid-row:1 / span 2;display:flex;flex-direction:column;justify-content:center}
+.step.hl h3{color:#fff;font-size:19px}
+.step.hl .who.sdr{border-color:transparent;align-self:flex-start}
+.step.hl p{margin:8px 0 0}
 
 /* landing */
 .landing{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:36px;align-items:center}
@@ -106,7 +110,7 @@ section,.found,.journey,.landing,.both{break-inside:avoid}
 <header class="hero"><div class="wrap">
   <div class="kicker">Content Studio and Leadsorcy</div>
   <h1>Marketing and sales, working from one playbook.</h1>
-  <p class="lead">Content Studio turns your playbook into ads, landing pages and content. Leadsorcy turns the same playbook into outreach at the right moment. Marketing reaches the account first, and the SDR follows with context.</p>
+  <p class="lead">Content Studio turns your playbook into ads, pages and content that hand sales a reason to call. Leadsorcy turns the same playbook into outreach at the right moment. Sales gets the signal the moment an account moves.</p>
 </div></header>
 
 <section><div class="wrap">
@@ -143,13 +147,19 @@ section,.found,.journey,.landing,.both{break-inside:avoid}
 
 <section><div class="wrap">
   <h2>How one account moves through both.</h2>
-  <p class="lead">Marketing makes the first impression. The SDR calls an account that has already seen you.</p>
+  <p class="lead">Marketing brings buyers in and keeps them warm. Leadsorcy finds the accounts with a reason to talk now. Either lane can start an account, and both end at your SDR.</p>
   <div class="journey">
-    <div class="step"><span class="n">1</span><span class="who ls">Leadsorcy</span><h3>Spots the moment</h3>An account fits your ICP and shows a buying moment: a job post, a review, a new leader.</div>
-    <div class="step"><span class="n">2</span><span class="who cs">Content Studio</span> <span class="who ls">Leadsorcy</span><h3>Marketing warms it</h3>Ads built on the same buying moment. Marketing emails and a LinkedIn connection go out together.</div>
-    <div class="step"><span class="n">3</span><span class="who cs">Content Studio</span><h3>The account engages</h3>An ad click, a page visit or a planner start shows interest.</div>
-    <div class="step"><span class="n">4</span><span class="who sdr">Your SDR</span><h3>Calls with context</h3>The engaged account moves up the queue. The SDR knows what they saw and what they care about.</div>
-    <div class="step hl"><span class="n">5</span><span class="who sdr">Your SDR</span><h3>Books the meeting</h3>Any reply pauses every touch. A person answers and books the meeting.</div>
+    <div class="lane"><span class="who cs">Content Studio</span>Marketing lane</div>
+    <div class="step"><span class="n">01 ATTRACT</span><h3>Aimed at your ICP</h3>Problem-led, proof-led and humor ads on LinkedIn and Meta.</div>
+    <div class="step"><span class="n">02 CONVERT</span><h3>A page that starts the deal</h3>Per industry, with a planner or cost calculator as the hero.</div>
+    <div class="step"><span class="n">03 RETARGET</span><h3>Always on</h3>Engaged accounts keep seeing proof until they act or go cold.</div>
+    <div class="step"><span class="n">04 HAND OFF</span><h3>Sales gets the signal</h3>An ad click moves the account up the queue. A calculator start triggers a call within an hour.</div>
+    <div class="lane"><span class="who ls">Leadsorcy</span>Sales lane</div>
+    <div class="step ls"><span class="n">01 FIND</span><h3>Buying moments, daily</h3>ICP accounts with a reason to talk now, like a job post or a new leader.</div>
+    <div class="step ls"><span class="n">02 BRIEF</span><h3>The SDR knows why</h3>The signal, the people to reach and the angle from your messaging.</div>
+    <div class="step ls"><span class="n">03 REACH</span><h3>Calls, email, LinkedIn</h3>Marketing emails go out alongside LinkedIn, so the call is not the first touch.</div>
+    <div class="step ls"><span class="n">04 PAUSE</span><h3>One reply stops it all</h3>A reply on any channel pauses the sequence.</div>
+    <div class="step hl"><span class="who sdr">Your SDR</span><h3>Calls with context and books the meeting</h3><p>The SDR knows what the account saw, what it clicked and why it is on the list today.</p></div>
   </div>
 </div></section>
 
