@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Content Studio and Leadsorcy</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600&family=Inter:wght@400;500;600&display=swap">
+<style>
+:root{--ink:#121726;--muted:#5b6275;--blue:#0a3eff;--sky:#e8eeff;--navy:#0d1f5c;--line:#e2e6ef;--soft:#f5f7fb}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{background:#fff;color:var(--ink);font:16px/1.55 Inter,ui-sans-serif,system-ui,sans-serif}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;font-weight:500;letter-spacing:-0.015em;line-height:1.08}
+h1{font-size:50px}
+h2{font-size:32px;margin-bottom:8px}
+h3{font-size:18px;font-weight:600;margin-bottom:4px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 8px}
+section{padding:18px 0}
+.lead{font-size:18px;color:var(--muted);margin-top:10px;max-width:72ch}
+.kicker{color:var(--blue);font-weight:600;font-size:15px;margin-bottom:8px}
+.ic{width:40px;height:40px;border-radius:10px;background:var(--sky);display:grid;place-items:center;flex:none}
+.ic svg{width:22px;height:22px;stroke:var(--blue);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.hero{padding:8px 0 10px}
+.hero .wrap>*{max-width:860px}
+
+/* foundation */
+.found{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr) minmax(0,1fr);gap:0;align-items:stretch;margin-top:18px}
+.side{border:1px solid var(--line);border-radius:14px;padding:20px 22px;background:#fff}
+.side .t{font-size:13px;font-weight:600;color:var(--blue);margin-bottom:2px}
+.side h3{font-size:21px;font-weight:500;margin-bottom:10px}
+.side ul{list-style:none;display:grid;gap:7px}
+.side li{font-size:14.5px;color:var(--muted);padding-left:14px;position:relative}
+.side li::before{content:"";position:absolute;left:0;top:.6em;width:6px;height:6px;border-radius:50%;background:var(--blue)}
+.side li b{color:var(--ink);font-weight:600}
+.core{background:var(--navy);color:#fff;border-radius:14px;padding:22px 22px;margin:0 -6px;position:relative;z-index:1;display:flex;flex-direction:column;justify-content:center}
+.core .t{font-size:13px;font-weight:600;color:#8fa8ff;margin-bottom:2px}
+.core h3{color:#fff;font-size:22px;font-weight:500;margin-bottom:12px}
+.core .chips{display:flex;flex-wrap:wrap;gap:6px}
+.core .chips span{font-size:13px;background:rgba(255,255,255,.12);border-radius:4px;padding:5px 9px;color:#e3e8f8}
+.core p{font-size:14px;color:#b9c4ea;margin-top:12px}
+.found .side:first-child{margin-right:-2px}
+.found .side:last-child{margin-left:-2px}
+.arr{display:flex;justify-content:space-between;font-size:13px;color:var(--muted);margin-top:8px;padding:0 6px}
+
+/* journey */
+.journey{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:18px;counter-reset:j}
+.step{border-radius:12px;padding:16px 16px 18px;background:var(--soft);font-size:14px;color:var(--muted);position:relative}
+.step .who{display:inline-block;font-size:11.5px;font-weight:600;padding:2px 8px;border-radius:4px;margin-bottom:8px}
+.who.ls{background:var(--navy);color:#fff}
+.who.cs{background:var(--blue);color:#fff}
+.who.sdr{background:#fff;color:var(--navy);border:1px solid var(--line)}
+.step h3{color:var(--ink);font-size:17px}
+.step .n{position:absolute;top:14px;right:14px;font-family:"Inter Tight",sans-serif;font-size:24px;font-weight:600;color:#c9d4ff}
+.step.hl{background:var(--blue);color:#dbe3ff}
+.step.hl h3{color:#fff}.step.hl .n{color:rgba(255,255,255,.35)}
+.step.hl .who.sdr{border-color:transparent}
+
+/* landing */
+.landing{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:36px;align-items:center}
+.mock{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff}
+.mbar{background:var(--soft);padding:8px 12px;display:flex;gap:6px;align-items:center;border-bottom:1px solid var(--line)}
+.mbar i{width:9px;height:9px;border-radius:50%;background:#d5dae5}
+.mbar span{margin-left:10px;font-size:12px;color:var(--muted);background:#fff;border-radius:4px;padding:2px 10px}
+.mbody{padding:20px 22px}
+.mbody .h{font-family:"Inter Tight",sans-serif;font-size:22px;font-weight:500;margin-bottom:4px}
+.mbody .s{font-size:13px;color:var(--muted);margin-bottom:14px}
+.qstep{font-size:12px;font-weight:600;color:var(--blue);margin-bottom:6px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.opts span{border:1px solid var(--line);border-radius:8px;padding:9px 12px;font-size:13.5px}
+.opts span.on{border-color:var(--blue);background:var(--sky);font-weight:600}
+.mfoot{display:flex;justify-content:space-between;align-items:center;margin-top:14px}
+.prog{display:flex;gap:4px}.prog i{width:28px;height:4px;border-radius:2px;background:var(--line)}.prog i.on{background:var(--blue)}
+.mbtn{background:var(--blue);color:#fff;font-size:13px;font-weight:600;padding:7px 14px;border-radius:4px}
+.into{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.into span{font-size:13px;background:var(--soft);border-radius:4px;padding:4px 9px}
+.mnote{font-size:12.5px;color:var(--muted);margin-top:8px}
+.points{display:grid;gap:12px;margin-top:14px}
+.pt{display:flex;gap:12px}
+.pt .ic{width:36px;height:36px}.pt .ic svg{width:19px;height:19px}
+.pt p{color:var(--muted);font-size:15px}
+.pt b{display:block;color:var(--ink)}
+
+/* loop */
+.both{display:grid;grid-template-columns:minmax(0,1fr) 64px minmax(0,1fr);align-items:center;margin-top:18px}
+.lc{border-radius:14px;padding:20px 22px}
+.lc.a{background:var(--soft)}
+.lc.b{background:var(--navy);color:#c9d2ee}
+.lc .t{font-size:13px;font-weight:600;color:var(--blue);margin-bottom:6px}
+.lc.b .t{color:#8fa8ff}
+.lc h3{font-size:18px;margin-bottom:8px}
+.lc.b h3{color:#fff}
+.lc ul{list-style:none;display:grid;gap:6px;font-size:14.5px}
+.lc li::before{content:"→";margin-right:8px;color:var(--blue)}
+.lc.b li::before{color:#8fa8ff}
+.swap{display:grid;place-items:center}
+.swap svg{width:34px;height:34px;stroke:var(--blue);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.sign{display:flex;gap:14px;align-items:center;margin-top:16px;border:1px solid var(--line);border-radius:12px;padding:14px 18px}
+.sign p{color:var(--muted);font-size:15px}
+.sign b{color:var(--ink)}
+
+.p2{break-before:page}
+section,.found,.journey,.landing,.both{break-inside:avoid}
+</style>
+</head>
+<body>
+
+<header class="hero"><div class="wrap">
+  <div class="kicker">Content Studio and Leadsorcy</div>
+  <h1>Marketing and sales, working from one playbook.</h1>
+  <p class="lead">Content Studio turns your playbook into ads, landing pages and content. Leadsorcy turns the same playbook into outreach at the right moment. Marketing reaches the account first, and the SDR follows with context.</p>
+</div></header>
+
+<section><div class="wrap">
+  <h2>Built once, used by both.</h2>
+  <div class="found">
+    <div class="side">
+      <div class="t">Marketing</div>
+      <h3>Content Studio</h3>
+      <ul>
+        <li><b>One brief, a full package:</b> article, posts, email, FAQs and a sales one-pager</li>
+        <li><b>Ads</b> on LinkedIn and Meta, written from real buyer problems</li>
+        <li><b>Landing pages</b> that start a plan or a quote</li>
+        <li><b>Retargeting</b> that keeps engaged accounts seeing proof</li>
+      </ul>
+    </div>
+    <div class="core">
+      <div class="t">Your playbook</div>
+      <h3>One knowledge base</h3>
+      <div class="chips"><span>ICP</span><span>Personas</span><span>Buying moments</span><span>Voice</span><span>Approved claims</span><span>Customer proof</span></div>
+      <p>Set up once in onboarding. Both tools work from it, so every ad, email and call tells the same story.</p>
+    </div>
+    <div class="side">
+      <div class="t">Sales</div>
+      <h3>Leadsorcy</h3>
+      <ul>
+        <li><b>Daily search</b> for accounts showing your buying moments</li>
+        <li><b>Briefs</b> on why now and who to call first</li>
+        <li><b>Outreach</b> by your SDRs: calls, email and LinkedIn</li>
+        <li><b>Marketing emails</b> to the same accounts, alongside LinkedIn</li>
+      </ul>
+    </div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <h2>How one account moves through both.</h2>
+  <p class="lead">Marketing makes the first impression. The SDR calls an account that has already seen you.</p>
+  <div class="journey">
+    <div class="step"><span class="n">1</span><span class="who ls">Leadsorcy</span><h3>Spots the moment</h3>An account fits your ICP and shows a buying moment: a job post, a review, a new leader.</div>
+    <div class="step"><span class="n">2</span><span class="who cs">Content Studio</span> <span class="who ls">Leadsorcy</span><h3>Marketing warms it</h3>Ads built on the same buying moment. Marketing emails and a LinkedIn connection go out together.</div>
+    <div class="step"><span class="n">3</span><span class="who cs">Content Studio</span><h3>The account engages</h3>An ad click, a page visit or a planner start shows interest.</div>
+    <div class="step"><span class="n">4</span><span class="who sdr">Your SDR</span><h3>Calls with context</h3>The engaged account moves up the queue. The SDR knows what they saw and what they care about.</div>
+    <div class="step hl"><span class="n">5</span><span class="who sdr">Your SDR</span><h3>Books the meeting</h3>Any reply pauses every touch. A person answers and books the meeting.</div>
+  </div>
+</div></section>
+
+<section><div class="wrap landing">
+  <div>
+    <div class="kicker">The landing page</div>
+    <h2>One place every touch points to.</h2>
+    <p class="lead">A page that starts the deal instead of asking for a call. Every ad, marketing email and sales email links to it.</p>
+    <div class="points">
+      <div class="pt"><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h10M4 18h6"/></svg></div><p><b>A planner or quote as the hero</b>The buyer starts answering before they scroll, and sees a plan and a price range.</p></div>
+      <div class="pt"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></div><p><b>Always on</b>Prospects who are not ready to talk can still move forward on their own time.</p></div>
+      <div class="pt"><div class="ic"><svg viewBox="0 0 24 24"><path d="M5 12l4.5 4.5L19 7"/></svg></div><p><b>Every visit is a signal</b>A page visit or a started plan tells your SDR who to call next.</p></div>
+    </div>
+  </div>
+  <div>
+    <div class="mock">
+      <div class="mbar"><i></i><i></i><i></i><span>plan.yourcompany.com</span></div>
+      <div class="mbody">
+        <div class="h">Build your plan in five minutes.</div>
+        <div class="s">See a recommended plan and a price range before you talk to anyone.</div>
+        <div class="qstep">Step 1 of 4 · What matters most right now?</div>
+        <div class="opts"><span class="on">Move faster</span><span>Lower cost</span><span>Scale up</span><span>Something else</span></div>
+        <div class="mfoot"><div class="prog"><i class="on"></i><i></i><i></i><i></i></div><span class="mbtn">Next</span></div>
+      </div>
+    </div>
+    <div class="into"><span>Linked from every ad</span><span>Linked from marketing emails</span><span>Linked from SDR emails</span></div>
+    <p class="mnote">Illustrative. Built for your offer and your industries.</p>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <h2>Each side makes the other sharper.</h2>
+  <div class="both">
+    <div class="lc a">
+      <div class="t">Leadsorcy tells marketing</div>
+      <h3>What gets a reply</h3>
+      <ul>
+        <li>Which buying moments turn into meetings</li>
+        <li>Which segments and titles convert</li>
+        <li>What prospects say on calls and in replies</li>
+      </ul>
+    </div>
+    <div class="swap"><svg viewBox="0 0 24 24"><path d="M4 9h14l-4-4M20 15H6l4 4"/></svg></div>
+    <div class="lc b">
+      <div class="t">Content Studio tells sales</div>
+      <h3>Who is paying attention</h3>
+      <ul>
+        <li>Which accounts click, visit and start a plan</li>
+        <li>Which messages and ads land</li>
+        <li>New content and one-pagers for the SDRs</li>
+      </ul>
+    </div>
+  </div>
+  <div class="sign"><div class="ic"><svg viewBox="0 0 24 24"><path d="M5 12l4.5 4.5L19 7"/></svg></div><p><b>Your team approves everything.</b> Nothing ships without your sign-off, in Content Studio or in Leadsorcy. Your brand, your accounts and your data stay yours.</p></div>
+</div></section>
+
+</body>
+</html>
