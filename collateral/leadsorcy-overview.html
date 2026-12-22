@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Leadsorcy overview</title>
-<meta name="claude:search" content="Customer overview of Leadsorcy, the software in Outsorcy Growth Studio. Explains how results tune the signals, the people and the conversations, what goes in, a rep's day with a two-week outreach strip, the four weeks to launch, the onboarding interview and data ownership. Editorial layout: serif headlines, thin rules, white page with blue accents.">
+<meta name="claude:search" content="Customer overview of Leadsorcy, the software in Outsorcy Growth Studio. Explains how results tune the signals, the people and the conversations, what goes in, a rep's day with a two-week outreach strip, the steps to get started, what we provide and data ownership. Editorial layout: serif headlines, thin rules, white page with blue accents.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&family=Inter:wght@400;500;600&display=swap">
 <style>
@@ -27,7 +27,7 @@ p{max-width:68ch}
 /* hero */
 .hero{padding-top:36px;padding-bottom:26px}
 .hero .lead{margin-top:16px;max-width:76ch}
-.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:28px;border-top:2px solid var(--ink)}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:28px;border-top:2px solid var(--ink)}
 .facts div{padding:12px 20px 0 0}
 .facts div+div{padding-left:20px;border-left:1px solid var(--rule)}
 .facts b{display:block;font-family:"Source Serif 4",Georgia,serif;font-weight:600;font-size:30px;color:var(--blue);line-height:1.1}
@@ -61,26 +61,27 @@ p{max-width:68ch}
 .strip .cap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:10px;font-size:14px;color:var(--muted)}
 .strip .cap b{color:var(--ink)}
 
+.step{font-size:14px;font-weight:600;color:var(--blue);margin-top:18px}
+.prep{margin-top:6px !important}
+.strip{margin-top:6px !important}
 /* setup */
-.weeks{display:grid;grid-template-columns:2fr 1fr 1fr 1.3fr;margin-top:18px;gap:4px}
+.weeks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:18px;gap:4px}
 .weeks div{font-size:14.5px;color:var(--muted)}
 .weeks .bar{height:8px;background:var(--pale);margin-bottom:12px}
 .weeks .go .bar{background:var(--blue)}
 .weeks .when{font-size:13px;color:var(--blue);font-weight:600}
 .weeks h3{margin-top:2px}
 .weeks div>p{padding-right:16px}
-.two{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:40px;margin-top:30px}
-.sixes{list-style:none;display:grid;grid-template-columns:1fr 1fr;column-gap:24px;margin-top:10px;border-top:1px solid var(--rule)}
-.sixes li{padding:8px 0;border-bottom:1px solid var(--rule);font-size:14.5px;color:var(--muted)}
-.sixes b{color:var(--ink);font-weight:600;margin-right:6px}
-.give{list-style:none;margin-top:10px;border-top:1px solid var(--rule)}
+.provide{margin-top:30px}
+.give{list-style:none;margin-top:10px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0 18px;border-top:2px solid var(--ink)}
+.give li{border-bottom:0 !important;padding-top:10px !important}
 .give li{padding:8px 0;border-bottom:1px solid var(--rule);font-size:14.5px;color:var(--muted)}
 .give b{color:var(--ink);font-weight:600}
 
 @media (max-width:760px){
   .facts,.cols,.prep,.weeks,.two{grid-template-columns:1fr}
   .facts div+div,.cols>div+div,.prep div+div{padding-left:0;border-left:0;border-top:1px solid var(--rule);margin-top:10px}
-  .sixes{grid-template-columns:1fr}
+  .give{grid-template-columns:1fr}
   .strip{overflow-x:auto}.strip .row{min-width:560px}
 }
 @page{size:Letter}
@@ -94,7 +95,6 @@ p{max-width:68ch}
   <h1>Your SDRs on the companies that need you now.</h1>
   <p class="lead">Leadsorcy finds the companies with a reason to talk, the people to reach and the opening line. Every call, email and reply is measured against the signal that started it, so your go-to-market gets sharper the longer it runs.</p>
   <div class="facts">
-    <div><b>About 4 weeks</b><span>from onboarding to launch</span></div>
     <div><b>14 working days</b><span>of outreach per company</span></div>
     <div><b>3 channels</b><span>calls, email and LinkedIn</span></div>
   </div>
@@ -102,20 +102,20 @@ p{max-width:68ch}
 
 <section class="band"><div class="in">
   <h2>Built to be tuned.</h2>
-  <p class="lead">The results show what is working. We change the rest with you.</p>
+  <p class="lead">Every call, email and reply is tracked in one place inside Leadsorcy. We use that work to help you adjust the signals, the filters and the messaging.</p>
   <div class="cols">
     <div><h3>The signals</h3>Which buying moments turn into meetings and which only add noise. We add, drop and re-rank what Leadsorcy watches for.</div>
     <div><h3>The people</h3>Which industries, company sizes and titles pick up, reply and book. We adjust the filters and who gets contacted.</div>
     <div><h3>The conversations</h3>Which angles get replies and what prospects say on calls. We sharpen the briefs, emails and openers.</div>
   </div>
-  <p class="note"><b>Reviewed with you at day 30 and day 45, then on a regular rhythm.</b> Your team can read the numbers directly at any time.</p>
+  <p class="note"><b>Review the results with us as often as you like, weekly if you want.</b> Your team can also read the numbers directly at any time.</p>
 </div></section>
 
 <section class="band"><div class="in">
   <h2>What goes in.</h2>
-  <p class="lead">Your best current read on the market. It does not need to be perfect on day one.</p>
+  <p class="lead">Your sales collateral and what you know about your buyers. Whatever you have today is fine.</p>
   <div class="cols">
-    <div><h3>Your answers</h3>From the onboarding interview.
+    <div><h3>Your answers</h3>From the onboarding interview: one conversation in the AI app you already use, one section at a time.
       <ul><li>Who you sell to</li><li>The buyers who decide</li><li>Signs a company needs you</li><li>Your offer, message and words to avoid</li></ul></div>
     <div><h3>Your material</h3>Attach what already says it.
       <ul><li>Messaging guide and personas</li><li>Case studies</li><li>Sales decks</li><li>Battlecards</li></ul></div>
@@ -127,7 +127,8 @@ p{max-width:68ch}
 
 <section class="band p2"><div class="in">
   <h2>A rep's day.</h2>
-  <p class="lead">Leadsorcy does the research overnight. Your SDR spends the day in conversations.</p>
+  <p class="lead">AI does the research first. Your SDR picks up the brief and makes the call.</p>
+  <p class="step">Done by AI</p>
   <div class="prep">
     <div><b>Search</b>Job boards, reviews, ads and listings</div>
     <div><b>Filter</b>Your industries, sizes and regions</div>
@@ -135,40 +136,27 @@ p{max-width:68ch}
     <div><b>Find people</b>The decision maker and others, emails verified</div>
     <div><b>Brief</b>Why now, who to call first, the opening line</div>
   </div>
+  <p class="step">Then your SDR picks it up</p>
   <div class="strip" id="strip"></div>
 </div></section>
 
 <section class="band"><div class="in">
-  <h2>Live in about four weeks.</h2>
+  <h2>Getting started.</h2>
   <div class="weeks">
-    <div><div class="bar"></div><span class="when">Weeks 1 and 2</span><h3>Onboard and train</h3><p>The onboarding interview. Your SDRs ramp up on Leadsorcy and your offer. Email domains warm up.</p></div>
-    <div><div class="bar"></div><span class="when">Week 3</span><h3>Connect</h3><p>CRM, mailboxes, phone numbers and LinkedIn connected.</p></div>
-    <div class="go"><div class="bar"></div><span class="when">Week 4</span><h3>Soft launch</h3><p>Lower volume first, ramping up as results come in.</p></div>
-    <div><div class="bar"></div><span class="when">Day 30 and day 45</span><h3>First tune</h3><p>The first reviews with you and the first changes.</p></div>
+    <div><div class="bar"></div><h3>Onboarding interview</h3><p>We gather your answers, material and data. Your SDRs ramp up on Leadsorcy and your offer.</p></div>
+    <div><div class="bar"></div><h3>Connect</h3><p>CRM, mailboxes, phone numbers and LinkedIn connected, and email domains warming.</p></div>
+    <div><div class="bar"></div><h3>Soft launch</h3><p>Lower volume first, ramping up as results come in.</p></div>
+    <div class="go"><div class="bar"></div><h3>Full outbound</h3><p>Every rep at full pace, with the results feeding back in.</p></div>
   </div>
-  <div class="two">
-    <div>
-      <h3>The onboarding interview</h3>
-      <p class="muted" style="font-size:15px">One conversation in the AI app you already use. It asks one section at a time and reads each answer back before anything is saved.</p>
-      <ul class="sixes">
-        <li><b>Who to target</b>Industries, sizes, where to start</li>
-        <li><b>Who to reach</b>The title that decides, and who else</li>
-        <li><b>What to watch for</b>Signs a company needs you now</li>
-        <li><b>Your offer</b>What you sell and the steps to a deal</li>
-        <li><b>Your CRM</b>Where customers and deals live</li>
-        <li><b>Your team</b>Who reaches out, their hours and channels</li>
-      </ul>
-    </div>
-    <div>
-      <h3>What we provide</h3>
-      <ul class="give">
-        <li><b>The platform</b> and a seat for every rep</li>
-        <li><b>A dialer</b> with rotating numbers. Callbacks reach the SDR who owns the account</li>
-        <li><b>Email domains</b> set up and warmed by us, or yours</li>
-        <li><b>LinkedIn</b> requests and messaging</li>
-        <li><b>CRM sync</b> of every call, email and reply</li>
-      </ul>
-    </div>
+  <div class="provide">
+    <h3>What we provide</h3>
+    <ul class="give">
+      <li><b>The platform</b> and a seat for every rep</li>
+      <li><b>A dialer</b> with rotating numbers. Callbacks reach the SDR who owns the account</li>
+      <li><b>Email domains</b> set up and warmed by us, or yours</li>
+      <li><b>LinkedIn</b> requests and messaging</li>
+      <li><b>CRM sync</b> of every call, email and reply</li>
+    </ul>
   </div>
 </div></section>
 
